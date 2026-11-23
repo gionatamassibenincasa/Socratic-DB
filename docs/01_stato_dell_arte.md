@@ -156,6 +156,8 @@ Nella ricerca educativa, Creswell offre un quadro consolidato per pianificare, c
 
 Per i **studi pilota di fattibilità**, la letteratura sui *mixed methods* raccomanda di integrare deliberatamente dati quantitativi e qualitativi per esaminare accettabilità, fattibilità operativa e prime indicazioni di effetto, preparando eventuali sperimentazioni di scala maggiore [@aschbrenner2022mixed]. L'integrazione non è la somma di due report separati: richiede allineamento delle fonti, analisi congiunte e meta-inferenze su cosa il pilota autorizza a concludere.
 
+In un dominio affine — l'apprendimento di un linguaggio di programmazione — Crichton e Krishnamurthi mostrano che quiz concettuali integrati in un testo consentono di profilare dove gli apprendenti falliscono e di guidare interventi mirati sul materiale didattico; le domande più discriminative tendono a indagare il *perché* di un comportamento del programma, non solo l'esito (compila / non compila) [@crichton2024profiling]. Il risultato rafforza, sul piano metodologico, la scelta di non basare la valutazione solo sulla correttezza del prodotto (schema o query), ma di includere motivazioni e prova di trasferimento senza assistenza. Il contesto sperimentale (Rust, libro interattivo web, senza tutor LLM) resta distinto da quello di Socratic-DB; il collegamento è sulla *misura* dell'apprendimento, non sull'architettura del tutor.
+
 Per Socratic-DB ciò si traduce in scelte già previste nel protocollo:
 
 - **Quantitativo:** pre-test, post-test e prova di trasferimento con rubrica condivisa; indicatori di processo (livelli di aiuto, iterazioni); soglie sulla fuga della soluzione; stime di carico docente.
