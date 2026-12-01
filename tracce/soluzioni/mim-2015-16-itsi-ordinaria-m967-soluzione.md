@@ -78,6 +78,7 @@ note top of Collegamento
     - Direzione: {andata, ritorno} rispetto alla sede operativa
     - Il collegamento definisce la tratta teorica/programmata
     - Durata massima prevista: 24 ore
+    - La città collegata non può essere la sede operativa
 end note
 
 entity Citta {
@@ -174,6 +175,7 @@ note top of Collegamento
     - giorno_settimana: {lun, mar...}
     - orario_partenza, orario_arrivo: TEXT (formato ISO HH:MM)
     - DIFF(orario_arrivo, orario_partenza) < 24 ore
+    - citta_id <> SELECT citta_id FROM Citta WHERE sede_operativa = 1
 end note
 
 entity Citta {
@@ -381,8 +383,8 @@ CREATE TABLE Viaggio (
     collegamento_id INTEGER NOT NULL,
     targa TEXT NOT NULL,
     autista_principale TEXT NOT NULL,
-    secondo_autista TEXT,
-    assistente TEXT,
+    secondo_autista TEXT NOT NULL,
+    assistente TEXT NOT NULL,
     data TEXT NOT NULL,
     orario_partenza TEXT NOT NULL,
     orario_arrivo TEXT NOT NULL,
@@ -399,27 +401,38 @@ CREATE TABLE Viaggio (
     )
 );
 
--- Trigger per vincolo capienza autobus (INSERT e UPDATE)
-CREATE TRIGGER controllo_posti_insert BEFORE INSERT ON Viaggio
+-- Trigger per impedire collegamenti verso/da la sede operativa
+CREATE TRIGGER check_citta_collegamento_insert
+BEFORE INSERT ON Collegamento
+FOR EACH ROW
+WHEN (SELECT sede_operativa FROM Citta WHERE id = NEW.citta_id) = 1
 BEGIN
-    SELECT RAISE(ABORT, 'Capienza autobus superata')
-    FROM Autobus
-    WHERE targa = NEW.targa AND NEW.numero_passeggeri > posti;
+    SELECT RAISE(ABORT, 'Errore: la città collegata non può essere la sede operativa.');
 END;
 
-CREATE TRIGGER controllo_posti_update BEFORE UPDATE OF numero_passeggeri, targa ON Viaggio
+CREATE TRIGGER check_citta_collegamento_update
+BEFORE UPDATE OF citta_id ON Collegamento
+FOR EACH ROW
+WHEN (SELECT sede_operativa FROM Citta WHERE id = NEW.citta_id) = 1
 BEGIN
-    SELECT RAISE(ABORT, 'Capienza autobus superata')
-    FROM Autobus
-    WHERE targa = NEW.targa AND NEW.numero_passeggeri > posti;
+    SELECT RAISE(ABORT, 'Errore: la città collegata non può essere la sede operativa.');
 END;
 
--- Trigger per impedire collegamenti verso/da la sede operativa stessa
-CREATE TRIGGER controllo_citta_collegamento BEFORE INSERT ON Collegamento
+-- Trigger per vincolo capienza autobus
+CREATE TRIGGER controllo_posti_insert
+BEFORE INSERT ON Viaggio
+FOR EACH ROW
+WHEN NEW.numero_passeggeri > (SELECT posti FROM Autobus WHERE targa = NEW.targa)
 BEGIN
-    SELECT RAISE(ABORT, 'Un collegamento non può riguardare la sede operativa')
-    FROM Citta
-    WHERE id = NEW.citta_id AND sede_operativa = 1;
+    SELECT RAISE(ABORT, 'Capienza autobus superata');
+END;
+
+CREATE TRIGGER controllo_posti_update
+BEFORE UPDATE OF numero_passeggeri, targa ON Viaggio
+FOR EACH ROW
+WHEN NEW.numero_passeggeri > (SELECT posti FROM Autobus WHERE targa = NEW.targa)
+BEGIN
+    SELECT RAISE(ABORT, 'Capienza autobus superata');
 END;
 ```
 
