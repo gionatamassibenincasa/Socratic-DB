@@ -2,9 +2,15 @@
 
 ## Introduzione e contesto {#sec-introduzione-contesto}
 
+Questo capitolo è una recensione della letteratura e una motivazione della ricerca. È scritto per i progettisti del sistema, i docenti coinvolti nella sperimentazione e i ricercatori che devono condurre e fornire il quadro scientifico-metodologico del progetto. Per questo motivo non segue lo schema degli altri capitoli: non descrive una progettazione o un protocollo, ma raccoglie e valuta la letteratura che li motiva.
+
 L'introduzione dei modelli linguistici di grandi dimensioni (*Large Language Models*, LLM) nella didattica dell'informatica ha aperto nuove prospettive per la generazione di spiegazioni, l'esplorazione del codice e il feedback personalizzato. Tuttavia, l'adozione di tali strumenti solleva importanti questioni pedagogiche circa l'affidabilità delle risposte, il ruolo attivo dello studente, il rischio di delega cognitiva da parte dello studente e l'effettiva tenuta dei processi di valutazione [@becker2023programming; @denny2024computing; @prather2023robots]. Per una rassegna dal punto di vista dell'elaborazione del linguaggio naturale si veda anche @vajjala2026opportunitieschallengesllmseducation. Questi contributi discutono opportunità e criticità dell'IA generativa nell'istruzione informatica; non dimostrano, da soli, che un particolare assetto didattico migliori gli apprendimenti in ogni contesto.
 
 Nel contesto specifico dell'insegnamento delle basi di dati relazionali, la complessità dell'apprendimento non risiede soltanto nella sintassi delle query SQL, ma si estende all'intero ciclo di progettazione: dall'analisi dei requisiti alla modellazione concettuale ed evoluzione verso lo schema relazionale [@codd1970relational; @chen1976entity], con quest'ultimo ampiamente impiegato nella scuola secondaria di secondo grado. La correttezza di una soluzione va esaminata a più livelli: sintassi, proprietà formali dello schema, comportamento delle query e adeguatezza rispetto ai requisiti; un controllo su un singolo insieme di dati, da solo, non prova la correttezza generale della soluzione. Un supporto didattico efficace deve pertanto combinare il rigore delle verifiche formali con una guida maieutica capace di stimolare il ragionamento autonomo anziché sostituirsi ad esso.
+
+Il punto di avvio di questo capitolo è la riflessione di Enrico Nardelli, *IA generativa e apprendimento: primum non nocere* (Link&Think, 18 giugno 2026; versione originale su StartMAG, 15 giugno 2026) [@nardelli2026primumnonnocere]. Nardelli sostiene che l'introduzione prematura o non mediata di strumenti generativi può menomare lo sviluppo cognitivo se toglie agli studenti l'occasione di esercitare le competenze che si intende formare, e che il rischio è maggiore proprio per chi sta ancora sviluppando quelle competenze. Da qui il criterio che organizza l'intero capitolo: un intervento è ammissibile solo se non sostituisce il lavoro cognitivo essenziale, se resta subordinato a valutazione umana e se l'apprendimento è misurato senza lo strumento. Le sezioni che seguono raccolgono le evidenze che sostengono, precisano o limitano questo criterio; nessuna di esse, da sola, lo dimostra.
+
+Questo criterio si traduce in due vincoli che il capitolo applica a tutta la letteratura esaminata. Primo, non si valuta "l'IA" in astratto, ma un uso vincolato: in Socratic-DB il tutor non fornisce risposte complete, ma domande, suggerimenti e stimoli preparati o approvati dal docente, con i livelli di aiuto L0–L4. Secondo, la dipendenza da servizi esterni è un limite dichiarato, non nascosto: il Pilota 1 usa Gem di Gemini tramite Google Classroom, il Pilota 2 è in locale con Ollama su workstation di laboratorio, e i piloti successivi introducono i controlli deterministici. L'ambito resta limitato a analisi dei requisiti, progettazione concettuale, progettazione logica, DDL e DQL per le basi di dati relazionali, in vista della maturità tecnica ITSI/ITIA; una riflessione più generale esula dagli scopi. Il sistema non sostituisce il docente, non fornisce soluzioni pronte e non valuta lo studente al posto del docente.
 
 Per collocare teoricamente e metodologicamente la proposta progettuale di **Socratic-DB**, un'architettura ibrida che integra controlli deterministici, un tutor conversazionale guidato da LLM e la supervisione del docente, questo capitolo organizza la letteratura di riferimento secondo una progressione logica articolata nelle seguenti sezioni:
 
@@ -14,28 +20,6 @@ Per collocare teoricamente e metodologicamente la proposta progettuale di **Socr
 4. **Metodologia per la valutazione empirica** (@sec-metodi-valutazione): si delineano i principi metodologici per condurre sperimentazioni didattiche in contesti scolastici reali, approfondendo l'integrazione di metodi quantitativi e qualitativi (*mixed methods*) idonei anche per studi pilota condotti su piccoli campioni.
 5. **Vincoli normativi e sintesi della letteratura** (@sec-sintesi-lacune e @sec-quadro-normativo-scuola): si sintetizzano le lacune individuate nella letteratura corrente che motivano la sperimentazione di Socratic-DB e si richiama la cornice del GDPR e dell'AI Act per l'uso dell'IA nella scuola.
 6. **Uso dell'IA nella produzione del software** (@sec-ia-produzione-del-software): si evidenzia come un sistema software complesso quale *Socratic-DB*, che in passato avrebbe richiesto costi elevati e tempi distesi per lo sviluppo, possa oggi essere costruita economicamente e in breve tempo grazie alla disponibilità di agenti software e alla supervisione di persone già esperte nel ciclo di sviluppo del software.
-
-<!-- 
-    Il punto 1. deve integrare, con enfasi, la riflessione di Enrico Nardelli in IA generativa e apprendimento: primum non nocere (Link&Think, 15 giugno 2026).
-    L'articolo deve essere messo in bibliografia (https://l.meta.ai/?u=https%3A%2F%2Flink-and-think.blogspot.com%2F2026%2F06%2Fia-generativa-e-apprendimento-primum.html%3Fm%3D1&h=AUAsBHISS2E5IxJzwi9p4RW9WjGprW80epVNsjPcuXGNgyyq7VuymXHePwQ1XJhfZbS7E7SdKgKyA4SPo6jovPlYhdtOo6fsiR6OkdRMgZFXR3ecw0bCB2KNEQM66i_RZFPaPg).
-    Il punto 6. non è stato ancora scritto e deve mostrare come l'ambizione di realizzare un software complesso sia fattibile anche con risorse scarse come quelle di una scuola.
--->
-
-Questa sezione è scritta per i progettisti del sistema, i docenti coinvolti nella sperimentazione e i ricercatori che devono condurre e fornire il quadro scientifico-metodologico del progetto.
-
-Sebbene vengano proposti quadri teorici sull'apprendimento e la recensione della letteratura sia generale, si ribadisce che l'ambito di interesse è limitato alla didattica dell'informatica e in particolare a quelle di:
-
-- analisi dei requisiti delle basi di dati;
-- progettazione concettuale;
-- progettazione logica (relazionale);
-- realizzazione del modello relazione nel linguaggio SQL (DDL);
-- realizzazione delle query in linguaggio SQL (DQL).
-
-Una riflessione più generale esula dagli scopi.
-
-<!-- Questo è un capitolo introduttivo di recensione della letteratura e motivazione della ricerca. Non segue lo schema degli altri capitoli/sezioni. -->
-
-<!-- Va data rilevanza al lavoro di Nardelli, PRIMUM NON NOCERE, e al pericolo dell'introduzione acritica dell'IA a scuola. -->
 
 ## Quadri teorici: Apprendimento, IA e Psicologia Cognitiva {#sec-llm-istruzione}
 
@@ -78,7 +62,7 @@ Studi di campo e sperimentali degli ultimi anni rafforzano la preoccupazione e, 
 - **Contrastare l'illusione di competenza.** Chiedere di prevedere il risultato e confrontarlo con l'esecuzione (@sec-errori-misconcezioni-sql) rende visibile lo scarto tra ciò che lo studente crede e ciò che accade.
 - **Qualità delle evidenze.** Gli studi sono eterogenei per disegno, età, dominio e orizzonte temporale; diversi sono preprint o documenti di lavoro [@stromberg2026penalty; @lehmann2025classroom; @nie2025gpt; @liu2026persistence; @marcoccia2026idontknow]; riguardano soprattutto matematica e programmazione, non la progettazione di basi di dati; gli effetti sono per lo più a breve termine. Le cifre riportate vanno lette come indicative.
 
-**Quadro culturale italiano.** @nardelli2026primumnonnocere, nel dibattito su IA e scuola, richiama il principio *primum non nocere*: l'introduzione prematura o non mediata di strumenti generativi può menomare lo sviluppo cognitivo se toglie agli studenti l'occasione di esercitare le competenze che si intende formare. È una formulazione coerente con l'impostazione di Socratic-DB: l'IA a scuola è ammissibile solo se non sostituisce il lavoro cognitivo essenziale e se resta subordinata a valutazione umana e a prove senza dispositivo.
+**Quadro culturale italiano.** Il principio *primum non nocere*, introdotto in apertura del capitolo [@nardelli2026primumnonnocere], trova qui una conferma empirica: le evidenze di questa sezione mostrano che il danno si concentra proprio quando l'aiuto non è vincolato, e si attenua quando il tutor è vincolato a suggerimenti e non a soluzioni.
 
 ### Tutoraggio dialogico, Zona di Sviluppo Prossimale e self-explanation {#sec-tutoraggio-zsp}
 
