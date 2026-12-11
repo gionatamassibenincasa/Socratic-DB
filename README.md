@@ -50,6 +50,8 @@ L’intera documentazione tecnica, pedagogica e sperimentale è presente nella *
 | **Agentic Skill** | [`skills/socratic-db/SKILL.md`](skills/socratic-db/SKILL.md) | Definizione della Skill socratica standard. |
 | **Ollama Modelfile** | [`ollama/Modelfile`](ollama/Modelfile) | Modelfile per l’esecuzione locale con Ollama. |
 
+> **Ordine di lettura.** La numerazione dei file è tematica, non di lettura. L'ordine del libro è quello dichiarato in `docs/_quarto.yml`: corpo principale 01, 02, 03, 06, 07; i file 04, 05 e 08 sono appendici tecniche (A, B, C).
+
 ---
 
 ## Il percorso didattico

@@ -4,7 +4,9 @@
 
 ## Principi architetturali {#sec-principi-architetturali}
 
-- **Open source, on-premise, senza servizi esterni**: L'intera catena di elaborazione risiede sull'hardware dell'istituto scolastico per garantire la sovranità dei dati e la conformità al GDPR.
+> **Nota di stato.** Questa appendice descrive l'architettura di riferimento — una specifica, non un sistema già realizzato. Esistono oggi la Gem di Gemini (Pilota 1), il Modelfile Ollama (Pilota 2) e la Skill agentica; orchestratore, validatori, esecutore SQLite e pipeline di consegna qui descritti sono previsti nei Piloti 3 e 4 e non sono componenti in esercizio. Ogni affermazione va letta con questa distinzione, come prescritto in `.github/copilot-instructions.md`.
+
+- **Open source, on-premise a regime**: a regime l'intera catena di elaborazione risiede sull'hardware dell'istituto scolastico per garantire la sovranità dei dati e la conformità al GDPR. Il Pilota 1 usa invece un servizio esterno (Gemini), dichiarato come dipendenza attuale; il Pilota 2 è il primo passo in locale.
 - **Agenti semplici con responsabilità singola**: Le decisioni sulla correttezza sintattica e formale sono rigorosamente deterministiche; l'LLM si occupa esclusivamente della mediazione maieutica e del dialogo.
 - **Un solo formato testuale strutturato**: Formato YAML validato tramite JSON Schema per modelli concettuali e relazionali.
 - **Consegna e feedback tramite repository Git**: Flussi di lavoro basati su commit incrementali e pipeline CI per tracciare il processo di revisione.

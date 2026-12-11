@@ -1,0 +1,20 @@
+Socratic-DB — Licenza (bozza da approvare)
+
+I testi originali di documentazione di questo repository (README, capitoli
+in docs/, istruzioni per Gem, Skill e Modelfile) sono rilasciati, salvo
+diversa indicazione, sotto Creative Commons Attribuzione 4.0 Internazionale
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Chi riutilizza questi testi deve indicare l'autore (Gionata Massi) e la
+fonte, e indicare le modifiche apportate.
+
+ESCLUSIONI — non coperte da questa licenza:
+- le schede in tracce/ (metadati e sintesi di prove d'esame): diritti da
+  verificare, accesso non distribuibile fino a verifica (stato_diritti:
+  da_verificare). Non vanno ridistribuite né presentate come testi
+  integrali d'esame.
+- eventuali materiali di terzi citati o inclusi, che restano dei rispettivi
+  titolari.
+
+Il testo integrale della licenza CC BY 4.0 va allegato in questo file al
+momento dell'approvazione.

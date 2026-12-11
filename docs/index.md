@@ -42,12 +42,14 @@ I **dettagli di infrastruttura e implementazione** (architettura, formati di inv
 
 ## Struttura del documento
 
+La numerazione dei file è tematica, non di lettura. L'ordine del libro è quello dichiarato in `docs/_quarto.yml`: corpo principale 01, 02, 03, 06, 07; le appendici tecniche sono i file 04, 05 e 08, rinominati A, B e C.
+
 **Corpo principale**
 
 - [Recensione della letteratura](01_stato_dell_arte.md)
-- [Normativa rilevante la sperimentazione](06_normativa_e_sicurezza.md)
 - [Quadro pedagogico](02_quadro_pedagogico.md): destinatari (SIA prioritario; adattamento Liceo), prerequisiti, obiettivi, glossario, ruoli
 - [Protocollo didattico](03_protocollo_didattico.md)
+- [Normativa rilevante la sperimentazione](06_normativa_e_sicurezza.md)
 - [Proposta di sperimentazione](07_sperimentazione.md): protocollo empirico, metriche, pre/post-test, questionari, criteri di successo, trasferibilità
 
 **Appendici tecniche** (lettura facoltativa per il pubblico non tecnico)
