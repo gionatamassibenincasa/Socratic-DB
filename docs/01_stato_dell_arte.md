@@ -19,7 +19,7 @@ Per collocare teoricamente e metodologicamente la proposta progettuale di **Socr
 3. **Architettura di Socratic-DB e contributo progettuale** (@sec-approccio-neuro-simbolico e @sec-contributo-questioni-aperte): si definisce la struttura ibrida del sistema formalizzando la ripartizione dei compiti tra controlli deterministici, modello linguistico e docente, proponendo una matrice di mitigazione dei rischi tecnici e operativi e dettagliando le questioni aperte per la sperimentazione.
 4. **Metodologia per la valutazione empirica** (@sec-metodi-valutazione): si delineano i principi metodologici per condurre sperimentazioni didattiche in contesti scolastici reali, approfondendo l'integrazione di metodi quantitativi e qualitativi (*mixed methods*) idonei anche per studi pilota condotti su piccoli campioni.
 5. **Vincoli normativi e sintesi della letteratura** (@sec-sintesi-lacune e @sec-quadro-normativo-scuola): si sintetizzano le lacune individuate nella letteratura corrente che motivano la sperimentazione di Socratic-DB e si richiama la cornice del GDPR e dell'AI Act per l'uso dell'IA nella scuola.
-6. **Uso dell'IA nella produzione del software** (@sec-ia-produzione-del-software): si evidenzia come un sistema software complesso quale *Socratic-DB*, che in passato avrebbe richiesto costi elevati e tempi distesi per lo sviluppo, possa oggi essere costruita economicamente e in breve tempo grazie alla disponibilità di agenti software e alla supervisione di persone già esperte nel ciclo di sviluppo del software.
+6. **Fattibilità con risorse scarse** (@sec-ia-produzione-del-software): si mostra come un sistema complesso sia realizzabile con le risorse di una scuola — Pilota 1 senza infrastruttura, Pilota 2 in locale, componenti open source e agenti software sotto supervisione esperta — e qual è il costo che resta, in tempo docente, non in denaro.
 
 ## Quadri teorici: Apprendimento, IA e Psicologia Cognitiva {#sec-llm-istruzione}
 
@@ -222,66 +222,19 @@ L'uso di strumenti di IA in contesti scolastici richiede la valutazione del trat
 
 ---
 
-## Uso di agenti software per lo sviluppo di altro software
+## Uso dell'IA nella produzione del software: fattibilità con risorse scarse {#sec-ia-produzione-del-software}
 
-*Socratic-DB*, per la sua realizzazione di sistema con architettura neurosimbolica, non richiede l'ingegnerizzazione di prompt e la sorveglianza umana, ma anche un sistema software basato sul modello logico-simbolico in grado di fornire valutazioni a partire da modelli. 
+Un sistema come *Socratic-DB* — tutor conversazionale, controlli deterministici, tracciamento delle interazioni, interfaccia per docenti e studenti — in passato avrebbe richiesto costi elevati e tempi distesi per lo sviluppo. La tesi di questa sezione è più circoscritta: oggi un sistema di questo tipo è realizzabile anche con le risorse scarse di una scuola, a tre condizioni, e con un costo che si sposta, non che scompare.
 
-Gli algoritmi per valutare le proprietà formali dei modelli sono ben noti (es: il linguaggio di specifica Alloy, il linguaggio Object Constraint Language...) e ci sono una molteplicità di tool open source che possono essere impiegati per la verifica formale.
+La prima condizione è partire senza infrastruttura. Il Pilota 1 non richiede un backend su misura né un server dedicato: usa una Gem di Gemini condivisa tramite Google Classroom, con le regole socratiche e i livelli di aiuto L0–L4 già definiti nel progetto. Il costo, in questa fase, è la preparazione didattica — domande, controesempi, stimoli — non l'acquisto o la gestione di un sistema.
 
-La richiesta di scrittura in un linguaggio specifico di dominio invece esula dalle competenze che si intendono fornire allo studente, obiettivi non contemplati nelle Indicazioni e Linee Guida nazionali della scuola superiore o dalla Proposta di Indicazioni del CINI. La modalità di scrittura del modello nel linguaggio formale è delegata alle tecniche di Neuro-Symbolic Autoformalization dove la componente subsimbolica (un Large Language Model) funge da traduttore semantico dal linguaggio naturale o dai requisiti informali verso una specifica formale, mentre il motore simbolico (solver SMT, SAT, CSP o motore di algebra relazionale) garantisce correttezza matematica, determinismo e assenza di allucinazioni.
+La seconda condizione è poter passare in locale senza riscrivere il sistema. Il Pilota 2 usa Ollama su una workstation di laboratorio, con un modello open-weight di 7 miliardi di parametri e una scheda da 6 GB di VRAM, già disponibile nel contesto scolastico previsto. Non è una soluzione definitiva: è la dimostrazione che la dipendenza da un servizio esterno non è strutturale, e che la direzione indicata nel progetto — uso in locale quando hardware e software per l'inferenza saranno accessibili ai più — ha già un primo passo praticabile.
 
-Per evitare che l'LLM generi codice formale sintatticamente errato o semanticamente incompleto, struttura il sistema come un ciclo chiuso (feedback loop):
+La terza condizione è usare componenti open source e agenti software sotto supervisione esperta. La documentazione del progetto è costruita con Quarto e Typst, i cataloghi delle tracce sono in YAML, gli script di build sono in Python e i controlli previsti per i piloti successivi si appoggiano a SQLite e a librerie mature. Gli agenti software hanno accelerato la scrittura di documentazione, script e bozze di codice, ma non l'hanno resa gratuita in senso didattico: ogni output generato va verificato, e la verifica richiede persone già esperte nel ciclo di sviluppo del software. Senza quella supervisione, il risparmio di tempo si trasforma in debito tecnico e in errori non rilevati — lo stesso meccanismo di delega che il progetto vuole evitare per gli studenti vale, in forma diversa, per chi costruisce il sistema.
 
-1. Input utente (Subsimbolico): Lo studente inserisce i requisiti di un dominio in linguaggio naturale (es. "Ogni corso ha un solo docente, ma un docente può tenere al massimo 3 corsi..."), oppure in un linguaggio quale PlantUML, oppure ancora un'istruzione o una query SQL / schema da verificare.
-2. Traduzione formale (LLM → Simbolico): L'LLM traduce i requisiti in una rappresentazione formale target:
-    - Specifiche Alloy / SMT-LIB (Z3): per verificare soddisfacibilità delle cardinalità e vincoli di integrità.
-	- Modelli CSP (es. MiniZinc / OR-Tools): per generare istanze di esempio coerenti con i vincoli.
-	- Espressioni di Algebra Relazionale / Logica del Primo Ordine: per verificare l'equivalenza semantica con query SQL.
-3. Esecuzione e Verifica (Motore Simbolico): Il solver analizza il codice generato.
-4. Spiegazione e Auto-correzione (Simbolico → LLM):
-	- Se il solver restituisce un errore di sintassi, il messaggio di errore viene rimandato all'LLM per correggere la specifica prima di mostrarla allo studente.
-	- Se il solver trova un controesempio o dichiara il modello UNSAT (insoddisfacibile), l'LLM traduce il risultato matematico in una spiegazione didattica comprensibile (es. "Hai creato un ciclo di cardinalità impossibili tra Entità A e Entità B").
+Il costo che resta, quindi, è soprattutto tempo docente e tempo di revisione, non denaro per licenze o infrastruttura. Preparare il materiale supplementare che un tutor vincolato richiede, rivedere i dialoghi, controllare le diagnosi e mantenere i cataloghi sono attività che Nardelli indica esplicitamente come lavoro aggiuntivo per l'insegnante [@nardelli2026primumnonnocere]. Un progetto che non lo dichiara sottostima la fattibilità tanto quanto uno che promette un sistema completo senza costi.
 
-Serve controllare la generazione da parte dell'LLM:
-    - Ridurre lo spazio di errore (Constrained Decoding): Usa tecniche come Grammar-Constrained Decoding (es. Outlines, Guidance o grammatiche GBNF) per forzare l'LLM a produrre solo sintassi valida per il tuo linguaggio simbolico target.
-    - Separare il livello didattico da quello formale: Lo studente non deve necessariamente leggere il codice Z3 o MiniZinc; usa l'LLM come interfaccia conversazionale che nasconde la complessità del solver, mostrando solo i controesempi visivi e le spiegazioni.
-    - Scegliere target simbolici con librerie Python mature: Se sviluppi il prototipo in Python, Z3 (z3-solver) per la logica e OR-Tools / MiniZinc per i problemi CSP sono molto più facili da integrare rispetto a tool standalone pensati solo per GUI come USE.
+Ciò che non è ancora fattibile con queste risorse va detto con la stessa chiarezza. Il verificatore deterministico e lo stack neuro-simbolico completo sono previsti nei Piloti 3 e 4, non sono componenti in esercizio. La loro realizzazione richiede la formalizzazione delle proprietà da controllare — vincoli strutturali, proprietà dello schema, risultati dell'esecuzione SQL — e la misura della loro copertura, con falsi positivi e falsi negativi. È lavoro di progettazione e di verifica, non di sola generazione.
 
-<!-- Questa parte manca del supporto della letteratura scientifica. Va cercato e integrato nella bibliografia. -->
+In questa direzione si colloca, come lavoro futuro e non come stato dell'arte, l'autoformalizzazione neuro-simbolica: un modello linguistico traduce requisiti in linguaggio naturale in una rappresentazione formale — ad esempio specifiche Alloy o SMT-LIB, modelli CSP, espressioni di algebra relazionale — e un motore simbolico (solver SMT, SAT, CSP o motore di algebra relazionale) verifica quella rappresentazione. Va detto esplicitamente che il solver garantisce la correttezza del modello formale che riceve, non la correttezza della traduzione dal linguaggio naturale a quel modello: se la traduzione è sbagliata, il solver verifica con certezza un modello sbagliato. La traduzione resta il punto fallibile e va verificata, anche con tecniche come il *constrained decoding* che forzano solo la sintassi, non il significato. La scrittura in un linguaggio specifico di dominio, inoltre, non è un obiettivo di apprendimento per lo studente — non è contemplata nelle Indicazioni nazionali né nella Proposta di Indicazioni del CINI — e resta quindi interna al sistema, non mostrata allo studente se non attraverso controesempi e spiegazioni. La specifica dettagliata di questo ciclo appartiene al capitolo sull'architettura e all'appendice tecnica, non a questo capitolo, e richiede letteratura su autoformalizzazione e *constrained decoding* da integrare prima di poterla presentare come stato dell'arte.
 
----
-
-
-<!--
-### 6.1 Obiettivo e pubblico
-
-- [X] L'obiettivo è dichiarato in apertura, in una o due frasi.
-- [X] Il pubblico è dichiarato in apertura.
-- [X] Lo scopo limitato alle basi di dati per ITSI / ITIA è dichiarato.
-- [X] I non-obiettivi rilevanti sono dichiarati o richiamati.
-
-### 6.2 Coerenza con i principi P1–P9
-
-- [X] Il testo non promette più di quanto la sperimentazione abbia misurato.
-- [X] È distinta la prestazione con lo strumento dall'apprendimento senza.
-- [ ] Il vincolo d'uso (niente risposte complete, solo domande / suggerimenti / stimoli del docente) è descritto.
-- [X] La fallibilità dell'LLM è dichiarata, non nascosta.
-- [X] La riservatezza dei dati è descritta dove pertinente.
-- [X] Non c'è antropomorfizzazione dell'IA.
-- [ ] La dipendenza da servizi esterni è dichiarata; la direzione locale è indicata dove pertinente.
-- [X] È chiaro che cosa è generativo e che cosa è simbolico / verificabile; la parola "diagnosi" è usata solo per il secondo.
-
-### 6.3 Coerenza interna e tra testi
-
-- [ ] I termini del glossario sono usati in modo uniforme.
-- [ ] Numeri, date, campioni e versioni coincidono con la relazione tecnica.
-- [ ] Le tesi centrali coincidono con gli altri testi, con lo stesso grado di cautela.
-- [ ] Le citazioni di Nardelli e delle ricerche citate sono uniformi.
-
-### 6.4 Stile
-
-- [X] Registro uniforme, senza enfasi promozionale.
-- [ ] Nessun verbo mentale umano attribuito al sistema.
-- [ ] Ogni affermazione empirica ha fonte o dato.
-- [ ] La struttura del capitolo 5.3 è seguita o la deviazione è motivata.
--->
