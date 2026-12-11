@@ -6,15 +6,36 @@ L'introduzione dei modelli linguistici di grandi dimensioni (*Large Language Mod
 
 Nel contesto specifico dell'insegnamento delle basi di dati relazionali, la complessità dell'apprendimento non risiede soltanto nella sintassi delle query SQL, ma si estende all'intero ciclo di progettazione: dall'analisi dei requisiti alla modellazione concettuale ed evoluzione verso lo schema relazionale [@codd1970relational; @chen1976entity], con quest'ultimo ampiamente impiegato nella scuola secondaria di secondo grado. La correttezza di una soluzione va esaminata a più livelli: sintassi, proprietà formali dello schema, comportamento delle query e adeguatezza rispetto ai requisiti; un controllo su un singolo insieme di dati, da solo, non prova la correttezza generale della soluzione. Un supporto didattico efficace deve pertanto combinare il rigore delle verifiche formali con una guida maieutica capace di stimolare il ragionamento autonomo anziché sostituirsi ad esso.
 
-Per collocare teoricamente e metodologicamente la proposta progettuale di **Socratic-DB** — un'architettura ibrida che integra controlli deterministici, un tutor conversazionale guidato da LLM e la supervisione del docente —, questo capitolo organizza la letteratura di riferimento secondo una progressione logica articolata nelle seguenti sezioni:
+Per collocare teoricamente e metodologicamente la proposta progettuale di **Socratic-DB**, un'architettura ibrida che integra controlli deterministici, un tutor conversazionale guidato da LLM e la supervisione del docente, questo capitolo organizza la letteratura di riferimento secondo una progressione logica articolata nelle seguenti sezioni:
 
 1. **Quadri teorici su apprendimento, IA e psicologia cognitiva** (@sec-llm-istruzione): si esaminano le opportunità e le criticità dell'IA nella programmazione (@sec-opportunita-criticita-llm), il fenomeno del *cognitive offloading* e le dinamiche del carico cognitivo (@sec-cognitive-offloading), le evidenze empiriche recenti sugli effetti dell'IA generativa nell'apprendimento (@sec-evidenze-empiriche), il tutoraggio dialogico fondato sulla Zona di Sviluppo Prossimale e sulla *self-explanation* (@sec-tutoraggio-zsp), l'*Assistance Dilemma* e il trattenimento dell'informazione (@sec-assistance-dilemma; @sec-eduardo), e l'impatto sul carico cognitivo nell'interazione uomo-macchina (@sec-carico-cognitivo-hci).
 2. **Sistemi di tutorato e didattica delle basi di dati** (@sec-its-database): si analizza lo stato dell'arte degli *Intelligent Tutoring Systems* (ITS) e del *Constraint-Based Modeling* (CBM) (@sec-its-cbm), la letteratura su errori, misconcezioni e modelli mentali in SQL (@sec-errori-misconcezioni-sql), e le esperienze di generazione di esercizi e analisi degli errori (@sec-generazione-esercizi-errori).
 3. **Architettura di Socratic-DB e contributo progettuale** (@sec-approccio-neuro-simbolico e @sec-contributo-questioni-aperte): si definisce la struttura ibrida del sistema formalizzando la ripartizione dei compiti tra controlli deterministici, modello linguistico e docente, proponendo una matrice di mitigazione dei rischi tecnici e operativi e dettagliando le questioni aperte per la sperimentazione.
 4. **Metodologia per la valutazione empirica** (@sec-metodi-valutazione): si delineano i principi metodologici per condurre sperimentazioni didattiche in contesti scolastici reali, approfondendo l'integrazione di metodi quantitativi e qualitativi (*mixed methods*) idonei anche per studi pilota condotti su piccoli campioni.
 5. **Vincoli normativi e sintesi della letteratura** (@sec-sintesi-lacune e @sec-quadro-normativo-scuola): si sintetizzano le lacune individuate nella letteratura corrente che motivano la sperimentazione di Socratic-DB e si richiama la cornice del GDPR e dell'AI Act per l'uso dell'IA nella scuola.
+6. **Uso dell'IA nella produzione del software** (@sec-ia-produzione-del-software): si evidenzia come un sistema software complesso quale *Socratic-DB*, che in passato avrebbe richiesto costi elevati e tempi distesi per lo sviluppo, possa oggi essere costruita economicamente e in breve tempo grazie alla disponibilità di agenti software e alla supervisione di persone già esperte nel ciclo di sviluppo del software.
 
----
+<!-- 
+    Il punto 1. deve integrare, con enfasi, la riflessione di Enrico Nardelli in IA generativa e apprendimento: primum non nocere (Link&Think, 15 giugno 2026).
+    L'articolo deve essere messo in bibliografia (https://l.meta.ai/?u=https%3A%2F%2Flink-and-think.blogspot.com%2F2026%2F06%2Fia-generativa-e-apprendimento-primum.html%3Fm%3D1&h=AUAsBHISS2E5IxJzwi9p4RW9WjGprW80epVNsjPcuXGNgyyq7VuymXHePwQ1XJhfZbS7E7SdKgKyA4SPo6jovPlYhdtOo6fsiR6OkdRMgZFXR3ecw0bCB2KNEQM66i_RZFPaPg).
+    Il punto 6. non è stato ancora scritto e deve mostrare come l'ambizione di realizzare un software complesso sia fattibile anche con risorse scarse come quelle di una scuola.
+-->
+
+Questa sezione è scritta per i progettisti del sistema, i docenti coinvolti nella sperimentazione e i ricercatori che devono condurre e fornire il quadro scientifico-metodologico del progetto.
+
+Sebbene vengano proposti quadri teorici sull'apprendimento e la recensione della letteratura sia generale, si ribadisce che l'ambito di interesse è limitato alla didattica dell'informatica e in particolare a quelle di:
+
+- analisi dei requisiti delle basi di dati;
+- progettazione concettuale;
+- progettazione logica (relazionale);
+- realizzazione del modello relazione nel linguaggio SQL (DDL);
+- realizzazione delle query in linguaggio SQL (DQL).
+
+Una riflessione più generale esula dagli scopi.
+
+<!-- Questo è un capitolo introduttivo di recensione della letteratura e motivazione della ricerca. Non segue lo schema degli altri capitoli/sezioni. -->
+
+<!-- Va data rilevanza al lavoro di Nardelli, PRIMUM NON NOCERE, e al pericolo dell'introduzione acritica dell'IA a scuola. -->
 
 ## Quadri teorici: Apprendimento, IA e Psicologia Cognitiva {#sec-llm-istruzione}
 
@@ -67,13 +88,13 @@ La letteratura sul *self-explanation* [@chi1989self] mostra che far esplicitare 
 
 Macina et al. studiano opportunità e limiti dei tutor dialogici neurali in compiti di apprendimento linguistico: le prestazioni sono migliori in scenari vincolati e più deboli in scenari aperti, con errori di ragionamento in una quota significativa delle conversazioni valutate [@macina2023opportunities]. Il dominio non coincide con le basi di dati, ma il risultato vale come avvertimento metodologico: un LLM non è un tutor affidabile solo perché produce un dialogo plausibile.
 
-Socratic-DB traduce questi riferimenti in ipotesi di progetto: esplicitare il ragionamento, formulare domande circoscritte, proporre controesempi, graduare il livello di aiuto. La fedeltà del dialogo, la qualità delle spiegazioni e l'effetto sugli apprendimenti sono oggetti di verifica distinti.
+*Socratic-DB* traduce questi riferimenti in ipotesi di progetto: esplicitare il ragionamento, formulare domande circoscritte, proporre controesempi, graduare il livello di aiuto. La fedeltà del dialogo, la qualità delle spiegazioni e l'effetto sugli apprendimenti sono oggetti di verifica distinti.
 
 ### Assistance dilemma: quando l'aiuto nuoce all'apprendimento {#sec-assistance-dilemma}
 
 Koedinger e Aleven formulano l'*assistance dilemma*: quanto e quando fornire assistenza in un ambiente di apprendimento interattivo, e quando invece *trattenere* informazione perché lo studente elabori da sé la risposta [@koedinger2007assistance]. Troppo poco aiuto può generare frustrazione e stallo; troppo aiuto può impedire l'apprendimento perché il tutor svolge il lavoro cognitivo al posto dello studente. Il dilemma non è risolto una volta per tutte: dipende dal dominio, dal livello dello studente e dal momento dell'attività.
 
-Per un tutor basato su LLM il rischio è asimmetrico. I modelli generativi tendono, per addestramento e per ottimizzazione alla «utilità» immediata, a *dare* la risposta completa piuttosto che a trattenerla. In questo senso l'aiuto in sé può essere deleterio nella formazione: se la soluzione arriva senza elaborazione, si indeboliscono proprio le competenze che si intendeva sviluppare. La progettazione di Socratic-DB assume quindi un vincolo esplicito: il tutor deve *impedire la delega cognitiva*, non massimizzare la velocità di completamento del compito. I livelli L0–L4 e il divieto di soluzione completa operano come politiche di *withholding* calibrato. Inoltre, quando lo studente è bloccato, il tutor non dovrebbe sostituirsi al materiale didattico formale: può rinviare a definizioni, esempi del libro di testo o della lezione, e chiedere di applicarli al caso in esame, piuttosto che produrre al posto dello studente lo schema o la query. In questo modo l'assistenza resta orientata allo studio strutturato e non alla sostituzione del pensiero.
+Per un tutor basato su LLM il rischio è asimmetrico. I modelli generativi tendono, per addestramento e per ottimizzazione alla «utilità» immediata, a *dare* la risposta completa piuttosto che a trattenerla. In questo senso l'aiuto in sé può essere deleterio nella formazione: se la soluzione arriva senza elaborazione, si indeboliscono proprio le competenze che si intendeva sviluppare. La progettazione di *Socratic-DB* assume quindi un vincolo esplicito: il tutor deve *impedire la delega cognitiva*, non massimizzare la velocità di completamento del compito. I livelli L0–L4 e il divieto di soluzione completa operano come politiche di *withholding* calibrato. Inoltre, quando lo studente è bloccato, il tutor non dovrebbe sostituirsi al materiale didattico formale: può rinviare a definizioni, esempi del libro di testo o della lezione, e chiedere di applicarli al caso in esame, piuttosto che produrre al posto dello studente lo schema o la query. In questo modo l'assistenza resta orientata allo studio strutturato e non alla sostituzione del pensiero.
 
 ### Eduardo e l'addestramento di tutor LLM sull'assistance dilemma {#sec-eduardo}
 
@@ -97,7 +118,7 @@ Elementi rilevanti per Socratic-DB:
 | Valutazione | Benchmark automatici / reward model | Docente + correzione in cieco + trasferimento |
 | Stack attuale | Modelli RL open-weight | Pilota 1: Gem + disciplina docente (non ancora ITS) |
 
-Eduardo conferma sul piano sperimentale (in un altro dominio) due scelte già assunte qui: (a) misurare l'apprendimento *senza* il tutor in contesto; (b) trattare la consegna della soluzione come fallimento del tutor, non come successo. Non autorizza a presentare Socratic-DB come sistema addestrato con RL, né a importare metriche MathDial come se fossero già valide per la modellazione ER.
+Eduardo conferma sul piano sperimentale (in un altro dominio) due scelte già assunte qui: (a) misurare l'apprendimento *senza* il tutor in contesto; (b) trattare la consegna della soluzione come fallimento del tutor, non come successo. Non autorizza a presentare *Socratic-DB* come sistema addestrato con RL, né a importare metriche MathDial come se fossero già valide per la modellazione ER.
 
 ### Carico cognitivo e interazione uomo–macchina {#sec-carico-cognitivo-hci}
 
@@ -113,7 +134,7 @@ Dal punto di vista dell'interazione uomo–macchina, l'uso di sistemi generativi
 
 Gli *Intelligent Tutoring Systems* (ITS) costituiscono un precedente importante per il feedback automatizzato in domini tecnici. In particolare, SQL-Tutor di Mitrović illustra il *Constraint-Based Modeling* (CBM): il sistema confronta la soluzione dello studente con vincoli disciplinari espliciti e restituisce feedback sulle violazioni [@mitrovic1998sql; @mitrovic2003cbm]. Questo approccio offre un riferimento per rendere espliciti i criteri di controllo. Non implica, tuttavia, che ogni soluzione semanticamente valida possa essere riconosciuta automaticamente, né che lo stesso modello si trasferisca senza adattamenti a tutte le fasi della progettazione di una base di dati.
 
-Socratic-DB condivide con gli approcci basati su vincoli l'idea di non affidare ogni giudizio tecnico alla sola generazione linguistica. La differenza proposta è l'ambito del percorso: oltre alla formulazione di query, si considerano analisi dei requisiti, modellazione concettuale, schema relazionale, implementazione e interrogazione. I controlli coprono solo proprietà formalizzate; la loro copertura effettiva va misurata. L'esecuzione su un database di prova fornisce evidenza circoscritta: una query corretta su un dataset può fallire su altri dati o non rispettare tutti i requisiti.
+*Socratic-DB* condivide con gli approcci basati su vincoli l'idea di non affidare ogni giudizio tecnico alla sola generazione linguistica. La differenza proposta è l'ambito del percorso: oltre alla formulazione di query, si considerano analisi dei requisiti, modellazione concettuale, schema relazionale, implementazione e interrogazione. I controlli coprono solo proprietà formalizzate; la loro copertura effettiva va misurata. L'esecuzione su un database di prova fornisce evidenza circoscritta: una query corretta su un dataset può fallire su altri dati o non rispettare tutti i requisiti.
 
 Una rassegna di riferimento sul tutoraggio è quella di VanLehn [@vanlehn2011relative], che confronta tutoraggio umano, *Intelligent Tutoring Systems* e altre forme di tutoraggio rispetto all'istruzione senza tutor. La rassegna stima un effetto medio del tutoraggio umano intorno a *d* ≈ 0,79 e un effetto degli ITS step-based intorno a *d* ≈ 0,76: valori inferiori al classico «effetto due sigma» attribuito al tutor umano individuale [@bloom1984two], ma comunque rilevanti. Il risultato fornisce un meta-contesto: un sistema di tutorato ben progettato può avvicinarsi all'efficacia del tutoraggio umano, senza però garantire, da solo, un miglioramento automatico in ogni dominio o con ogni interfaccia conversazionale generativa.
 
@@ -123,7 +144,7 @@ La ricerca sull'apprendimento di SQL analizza difficoltà e misconcezioni dei pr
 
 Ponzini, Guerrini e Catania propongono una revisione delle tassonomie degli errori SQL orientata alla rilevazione automatizzata [@ponzini2026taxonomy]. Una classificazione esplicita può rendere le diagnosi confrontabili; non garantisce, da sola, che una diagnosi distingua sempre un errore da una soluzione alternativa valida o che il feedback migliori l'apprendimento.
 
-Miedema et al. discutono inoltre il concetto di *notional machine* per spiegare i sistemi di dati nell'insegnamento dell'informatica [@miedema2025notional]. L'apprendimento richiede di costruire e verificare un modello di ciò che query e schema rappresentano. In Socratic-DB una possibile traduzione progettuale consiste nel chiedere allo studente di prevedere il comportamento di una query o di motivare una scelta di schema, e poi confrontare la previsione con l'esecuzione o con un controesempio. L'utilità di questa sequenza resta un'ipotesi da verificare.
+Miedema et al. discutono inoltre il concetto di *notional machine* per spiegare i sistemi di dati nell'insegnamento dell'informatica [@miedema2025notional]. L'apprendimento richiede di costruire e verificare un modello di ciò che query e schema rappresentano. In *Socratic-DB* una possibile traduzione progettuale consiste nel chiedere allo studente di prevedere il comportamento di una query o di motivare una scelta di schema, e poi confrontare la previsione con l'esecuzione o con un controesempio. L'utilità di questa sequenza resta un'ipotesi da verificare.
 
 ### Generazione di esercizi e uso didattico dell'analisi degli errori {#sec-generazione-esercizi-errori}
 
@@ -133,9 +154,9 @@ I lavori sulla generazione personalizzata di esercizi SQL con LLM e validazione 
 
 ## Architettura ibrida: controlli formali, esecuzione e dialogo {#sec-approccio-neuro-simbolico}
 
-Socratic-DB propone un'architettura ibrida in cui il modello linguistico non è l'unica fonte di giudizio tecnico. I controlli deterministici operano su proprietà formalizzate; l'esecuzione SQL osserva il comportamento su dati specifici; l'LLM sostiene il dialogo; il docente mantiene le decisioni non automatizzabili. «Ibrida» descrive la ripartizione progettuale dei compiti, non una garanzia generale di correttezza.
+*Socratic-DB* propone un'architettura ibrida in cui il modello linguistico non è l'unica fonte di giudizio tecnico. I controlli deterministici operano su proprietà formalizzate; l'esecuzione SQL osserva il comportamento su dati specifici; l'LLM sostiene il dialogo; il docente mantiene le decisioni non automatizzabili. «Ibrida» descrive la ripartizione progettuale dei compiti, non una garanzia generale di correttezza.
 
-**Socratic-DB** propone nello specifico un supporto alla progettazione e all'apprendimento delle basi di dati che combina tre componenti con responsabilità distinte:
+*Socratic-DB* propone nello specifico un supporto alla progettazione e all'apprendimento delle basi di dati che combina tre componenti con responsabilità distinte:
 
 1. **Controlli formalizzati**, per verificare proprietà esprimibili in modo deterministico (vincoli strutturali, alcune proprietà dello schema, risultati dell'esecuzione SQL).
 2. **Tutor conversazionale basato su LLM**, per porre domande, richiedere motivazioni, proporre controesempi e graduare gli aiuti, senza assumere che il modello rispetti sempre tali vincoli.
@@ -216,3 +237,67 @@ Le evidenze recenti [@bastani2025guardrails; @stromberg2026penalty; @fan2025meta
 L'uso di strumenti di IA in contesti scolastici richiede la valutazione del trattamento dei dati personali e delle finalità del sistema, in coerenza con il GDPR [@gdpr2016] e con il regolamento europeo sull'IA [@eu_ai_act_2024]. In Socratic-DB la scelta progettuale è che il sistema non assegni voti né sostituisca il docente nelle decisioni valutative. L'approfondimento operativo (base giuridica, consenso, DPO, misure di sicurezza, classificazione del sistema rispetto all'AI Act) è trattato nel capitolo sulla normativa e sicurezza.
 
 ---
+
+## Uso di agenti software per lo sviluppo di altro software
+
+*Socratic-DB*, per la sua realizzazione di sistema con architettura neurosimbolica, non richiede l'ingegnerizzazione di prompt e la sorveglianza umana, ma anche un sistema software basato sul modello logico-simbolico in grado di fornire valutazioni a partire da modelli. 
+
+Gli algoritmi per valutare le proprietà formali dei modelli sono ben noti (es: il linguaggio di specifica Alloy, il linguaggio Object Constraint Language...) e ci sono una molteplicità di tool open source che possono essere impiegati per la verifica formale.
+
+La richiesta di scrittura in un linguaggio specifico di dominio invece esula dalle competenze che si intendono fornire allo studente, obiettivi non contemplati nelle Indicazioni e Linee Guida nazionali della scuola superiore o dalla Proposta di Indicazioni del CINI. La modalità di scrittura del modello nel linguaggio formale è delegata alle tecniche di Neuro-Symbolic Autoformalization dove la componente subsimbolica (un Large Language Model) funge da traduttore semantico dal linguaggio naturale o dai requisiti informali verso una specifica formale, mentre il motore simbolico (solver SMT, SAT, CSP o motore di algebra relazionale) garantisce correttezza matematica, determinismo e assenza di allucinazioni.
+
+Per evitare che l'LLM generi codice formale sintatticamente errato o semanticamente incompleto, struttura il sistema come un ciclo chiuso (feedback loop):
+
+1. Input utente (Subsimbolico): Lo studente inserisce i requisiti di un dominio in linguaggio naturale (es. "Ogni corso ha un solo docente, ma un docente può tenere al massimo 3 corsi..."), oppure in un linguaggio quale PlantUML, oppure ancora un'istruzione o una query SQL / schema da verificare.
+2. Traduzione formale (LLM → Simbolico): L'LLM traduce i requisiti in una rappresentazione formale target:
+    - Specifiche Alloy / SMT-LIB (Z3): per verificare soddisfacibilità delle cardinalità e vincoli di integrità.
+	- Modelli CSP (es. MiniZinc / OR-Tools): per generare istanze di esempio coerenti con i vincoli.
+	- Espressioni di Algebra Relazionale / Logica del Primo Ordine: per verificare l'equivalenza semantica con query SQL.
+3. Esecuzione e Verifica (Motore Simbolico): Il solver analizza il codice generato.
+4. Spiegazione e Auto-correzione (Simbolico → LLM):
+	- Se il solver restituisce un errore di sintassi, il messaggio di errore viene rimandato all'LLM per correggere la specifica prima di mostrarla allo studente.
+	- Se il solver trova un controesempio o dichiara il modello UNSAT (insoddisfacibile), l'LLM traduce il risultato matematico in una spiegazione didattica comprensibile (es. "Hai creato un ciclo di cardinalità impossibili tra Entità A e Entità B").
+
+Serve controllare la generazione da parte dell'LLM:
+    - Ridurre lo spazio di errore (Constrained Decoding): Usa tecniche come Grammar-Constrained Decoding (es. Outlines, Guidance o grammatiche GBNF) per forzare l'LLM a produrre solo sintassi valida per il tuo linguaggio simbolico target.
+    - Separare il livello didattico da quello formale: Lo studente non deve necessariamente leggere il codice Z3 o MiniZinc; usa l'LLM come interfaccia conversazionale che nasconde la complessità del solver, mostrando solo i controesempi visivi e le spiegazioni.
+    - Scegliere target simbolici con librerie Python mature: Se sviluppi il prototipo in Python, Z3 (z3-solver) per la logica e OR-Tools / MiniZinc per i problemi CSP sono molto più facili da integrare rispetto a tool standalone pensati solo per GUI come USE.
+
+<!-- Questa parte manca del supporto della letteratura scientifica. Va cercato e integrato nella bibliografia. -->
+
+---
+
+
+<!--
+### 6.1 Obiettivo e pubblico
+
+- [X] L'obiettivo è dichiarato in apertura, in una o due frasi.
+- [X] Il pubblico è dichiarato in apertura.
+- [X] Lo scopo limitato alle basi di dati per ITSI / ITIA è dichiarato.
+- [X] I non-obiettivi rilevanti sono dichiarati o richiamati.
+
+### 6.2 Coerenza con i principi P1–P9
+
+- [X] Il testo non promette più di quanto la sperimentazione abbia misurato.
+- [X] È distinta la prestazione con lo strumento dall'apprendimento senza.
+- [ ] Il vincolo d'uso (niente risposte complete, solo domande / suggerimenti / stimoli del docente) è descritto.
+- [X] La fallibilità dell'LLM è dichiarata, non nascosta.
+- [X] La riservatezza dei dati è descritta dove pertinente.
+- [X] Non c'è antropomorfizzazione dell'IA.
+- [ ] La dipendenza da servizi esterni è dichiarata; la direzione locale è indicata dove pertinente.
+- [X] È chiaro che cosa è generativo e che cosa è simbolico / verificabile; la parola "diagnosi" è usata solo per il secondo.
+
+### 6.3 Coerenza interna e tra testi
+
+- [ ] I termini del glossario sono usati in modo uniforme.
+- [ ] Numeri, date, campioni e versioni coincidono con la relazione tecnica.
+- [ ] Le tesi centrali coincidono con gli altri testi, con lo stesso grado di cautela.
+- [ ] Le citazioni di Nardelli e delle ricerche citate sono uniformi.
+
+### 6.4 Stile
+
+- [X] Registro uniforme, senza enfasi promozionale.
+- [ ] Nessun verbo mentale umano attribuito al sistema.
+- [ ] Ogni affermazione empirica ha fonte o dato.
+- [ ] La struttura del capitolo 5.3 è seguita o la deviazione è motivata.
+-->
