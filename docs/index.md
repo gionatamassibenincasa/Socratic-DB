@@ -1,6 +1,6 @@
 **Sommario.**
 
-Questo documento descrive una proposta di strumento e metodologia didattica basata sul metodo socratico, per aiutare gli studenti ad acquisire la capacità di progettare e implementare basi di dati relazionali, dall’analisi concettuale al modello logico. Il processo mira a condurre lo studente a produrre una base di dati completa, pertinente, minimale e intelligibile a partire da una descrizione testuale del problema. La costruzione della conoscenza procede come dialogo tra l’arte della domanda, affidata a modelli linguistici, e il rigore della struttura, verificato (quando presente) mediante controlli logico-simbolici. Le abilità modellistiche e di programmazione sono oggetto di esercizio e feedback durante il percorso; la sperimentazione valuterà l’efficacia della proposta sulla base delle interazioni con il sistema, raccolte e trattate in forma pseudonimizzata secondo le regole definite e compatibili con il GDPR e l’AI Act.
+Questo documento descrive una proposta di strumento e metodologia didattica basata sul metodo socratico, per aiutare gli studenti ad acquisire la capacità di progettare e implementare basi di dati relazionali, dall’analisi concettuale al modello relazionale. Il processo mira a condurre lo studente a produrre una base di dati completa, pertinente, minimale e intelligibile a partire da una descrizione testuale del problema. La costruzione della conoscenza procede come dialogo tra l’arte della domanda, affidata a modelli linguistici, e il rigore della struttura, verificato (quando presente) mediante controlli deterministici. Le abilità di modellazione e di programmazione sono oggetto di esercizio e feedback durante il percorso; la sperimentazione ne valuterà fattibilità, accettabilità e segnali di apprendimento sulla base delle interazioni con il sistema, trattate secondo le regole di protezione dei dati definite nel capitolo normativo (i dati pseudonimizzati restano dati personali).
 
 # Introduzione
 
@@ -11,7 +11,7 @@ studenti dell’**Istituto Tecnico Economico**, indirizzo Amministrazione, Finan
 
 Il percorso può essere adattato, limitando le fasi, anche a classi del Liceo Scientifico opzione Scienze Applicate (solo analisi e modellazione concettuale, senza SQL). Riferimenti ad altri indirizzi (es. ITIA) riguardano la **trasferibilità** dell’esperienza ad altri contesti scolastici e universitari, non la popolazione iniziale di questa sperimentazione.
 
-Il progetto nasce da un principio pedagogico chiaro: **contrastare la delega cognitiva (*cognitive offloading*)** legata all’uso acritico degli strumenti di *Generative Artificial Intelligence*. In questa proposta i modelli linguistici agiscono come **tutor socratici**:
+Il progetto nasce da un principio pedagogico chiaro: **contrastare la delega cognitiva (*cognitive offloading*)** legata all’uso acritico degli strumenti di IA generativa. In questa proposta i modelli linguistici agiscono come **tutor socratici**:
 
 1. **Mediazione maieutica affidata all’LLM**: domande, controesempi, livelli di aiuto L0–L4.
 2. **Verità tecnica**, quando formalizzabile, affidata a controlli deterministici (introdotti progressivamente).
@@ -20,7 +20,7 @@ Il progetto nasce da un principio pedagogico chiaro: **contrastare la delega cog
 ## Destinatari di questa documentazione
 
 - Progettisti della sperimentazione
-- Dirigente scolastico
+- Dirigente scolastica
 - Docenti di Informatica coinvolti
 - DPO
 - Amministratori Google Workspace for Education
@@ -30,8 +30,8 @@ Il progetto nasce da un principio pedagogico chiaro: **contrastare la delega cog
 ## Piani di verifica della sperimentazione
 
 - **Modello linguistico:** tenuta maieutica e rispetto dei livelli L0–L4.
-- **Infrastruttura:** progressione da zero-infrastructure (Gemini + Classroom) a soluzioni on-premise e, solo in seguito, a stack più completi.
-- **Efficacia didattica:** pre-test, post-test, prova di trasferimento, questionari di esperienza e gradimento.
+- **Infrastruttura:** progressione dall'avvio senza infrastruttura dedicata (Gemini + Classroom) a soluzioni on-premise e, solo in seguito, a stack più completi.
+- **Apprendimento:** pre-test, post-test, prova di trasferimento, questionari di esperienza e gradimento (disegno descrittivo, senza pretese causali: v. cap. 07).
 - **Sostenibilità e protocollo:** carico docente, adeguatezza delle fasi al contesto reale, trasferibilità delle buone pratiche.
 
 ## Come leggere questo documento
@@ -42,10 +42,10 @@ I **dettagli di infrastruttura e implementazione** (architettura, formati di inv
 
 ## Struttura del documento
 
-**Corpo principale**
+**Corpo principale** (ordine di lettura consigliato, non numerico: letteratura e normativa precedono pedagogia, protocollo e sperimentazione)
 
 - [Recensione della letteratura](01_stato_dell_arte.md)
-- [Normativa rilevante la sperimentazione](06_normativa_e_sicurezza.md)
+- [Normativa rilevante per la sperimentazione](06_normativa_e_sicurezza.md)
 - [Quadro pedagogico](02_quadro_pedagogico.md): destinatari (SIA prioritario; adattamento Liceo), prerequisiti, obiettivi, glossario, ruoli
 - [Protocollo didattico](03_protocollo_didattico.md)
 - [Proposta di sperimentazione](07_sperimentazione.md): protocollo empirico, metriche, pre/post-test, questionari, criteri di successo, trasferibilità
