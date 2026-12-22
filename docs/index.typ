@@ -1163,6 +1163,8 @@ La stima non è un risultato: tempi di preparazione e di revisione sono misure d
 <sec-normativa-sicurezza>
 Quanto segue costituisce una traccia operativa di conformità normativa e di sicurezza da validare con il Responsabile della Protezione dei Dati (DPO) dell'istituzione scolastica e con la Dirigente scolastica prima dell'avvio della sperimentazione; #strong[non costituisce parere legale formale].
 
+Il quadro nazionale è stato completato dal #strong[decreto ministeriale 6 novembre 2026, n.~215] @dm2152026, pubblicato sul sito del Ministero dell'Istruzione e del Merito il 1° dicembre 2026 e in vigore dal 2 dicembre 2026, attuativo dell'art. 10, comma 3, del DM 9 agosto 2025, n.~166 @dm1662025 (Linee guida per l'introduzione dell'IA nelle istituzioni scolastiche), con parere favorevole del Garante per la protezione dei dati personali n.~787 del 22 ottobre 2026. Il decreto fornisce «prime indicazioni operative» sull'impiego di soluzioni digitali innovative basate su IA, nell'ambito di una prima introduzione, e il suo Allegato tecnico --- parte integrante del provvedimento --- detta misure tecniche e organizzative per la pseudonimizzazione delle utenze e l'uso consapevole dei sistemi di IA. La sezione #ref(<sec-dm215>, supplement: [Sezione]) ne recepisce le prescrizioni e ne verifica la fattibilità per Socratic-DB.
+
 #horizontalrule
 
 == Trattamento dei dati personali (GDPR)
@@ -1180,10 +1182,10 @@ La tabella seguente sintetizza le scelte di conformità al Regolamento Generale 
   [#strong[Partecipazione dei minorenni]], [Limitare il pilota ai maggiorenni ridurrebbe la complessità ma escluderebbe parte della classe, con un problema di equità didattica: non è l'opzione di partenza e va eventualmente motivata.],
   [#strong[Tutela dei minori]], [Informativa trasparente e accessibile a studenti ed esercenti la responsabilità genitoriale.],
   [#strong[Dati trattati]], [Elaborati didattici, testi di motivazione, trascrizioni dei dialoghi con il tutor, log tecnici; #strong[divieto categorico di inserire dati personali reali] nelle tracce e nei dataset di prova.],
-  [#strong[Minimizzazione e pseudonimizzazione]], [Identificatori pseudonimi casuali (es. #NormalTok("s017");) negli artefatti di ricerca; nessun nome o dato anagrafico nei prompt. I dati pseudonimizzati #strong[restano dati personali]: account istituzionali e consegne in Classroom rendono il dialogo attribuibile. La chiave di collegamento pseudonimo--studente è detenuta solo dal docente responsabile, conservata separatamente dalle trascrizioni e non condivisa con i partner di ricerca.],
-  [#strong[Conservazione]], [Log e dialoghi conservati fino a una data di cancellazione fissata prima dell'avvio (non oltre la fine dell'anno scolastico), con responsabile della cancellazione e verbale; in alternativa anonimizzazione irreversibile verificata. Le pubblicazioni usano solo dati anonimizzati.],
+  [#strong[Minimizzazione e pseudonimizzazione]], [Utenze pseudonimizzate create dalla scuola per l'accesso al sistema di IA (art. 6, commi 10--12, DM 215/2026): token casuali non parlanti generati con CSPRNG (almeno 128 bit), diversi per anno scolastico e, ove possibile, per iniziativa; nessun nome, e-mail nominativa, matricola, data di nascita o classe specifica nell'utenza né nei prompt. I dati pseudonimizzati #strong[restano dati personali]. La tabella di transcodifica pseudonimo--studente sta nel #strong[Dominio A] (registro elettronico o repository protetto della scuola), consultabile solo da Dirigente e docenti interessati con autorizzazione nominativa e log delle consultazioni; il sistema di IA (#strong[Dominio B]) non ne dispone né ha API o funzioni di ricongiungimento. Non condivisa con i partner di ricerca.],
+  [#strong[Conservazione]], [Cancellazione irreversibile a fine anno scolastico dei dati di transcodifica (art. 6, comma 15, DM 215/2026) e, secondo le politiche documentate del fornitore, di prompt, output e log; verbale di cancellazione con attestazione. Eventuale conservazione oltre il termine solo per obblighi di legge o finalità istituzionali motivate e documentate. Le pubblicazioni usano solo dati anonimizzati.],
   [#strong[Ruoli e accessi]], [Studente: accesso esclusivo ai propri dati. Docente sperimentatore: accesso ai dati e ai report della propria classe. Correttore: accesso agli elaborati pseudonimizzati (con cinque studenti il «cieco» è parziale e va dichiarato come limite). Amministratore di sistema: accesso per sole finalità di manutenzione tecnica.],
-  [#strong[Destinatari terzi (Pilota 1)]], [Google Workspace for Education / Gemini, già in uso nell'Istituto. Prima dell'avvio vanno verificati e documentati: nomina a responsabile del trattamento (art. 28 GDPR), sub-responsabili, eventuali trasferimenti extra-SEE e condizioni Google su conservazione e non uso dei dati Gemini per l'addestramento. Partner Health School: accesso solo a dati anonimizzati, salvo diversa qualificazione documentata (responsabile esterno o contitolarità).],
+  [#strong[Destinatari terzi (Pilota 1)]], [Google Workspace for Education / Gemini, già in uso nell'Istituto. Prima dell'avvio vanno acquisite e documentate le evidenze richieste dall'Allegato tecnico per il partner tecnologico IA: dichiarazione di conformità, esclusione dell'addestramento su prompt e output, localizzazione delle infrastrutture UE/SEE (art. 6, comma 13: nessun trasferimento fuori dal SEE se non ai sensi degli artt. 45 ss. GDPR), nomina a responsabile del trattamento (art. 28 GDPR), sub-responsabili, politiche di conservazione e cancellazione. Partner Health School: accesso solo a dati anonimizzati, salvo diversa qualificazione documentata (responsabile esterno o contitolarità).],
   [#strong[Destinatari terzi (Piloti successivi)]], [Nessun destinatario esterno: modelli di inferenza e controlli operano in rete locale (#emph[on-premise]).],
   [#strong[Diritti degli interessati]], [Accesso, rettifica, cancellazione, limitazione e revoca del consenso tramite la segreteria dell'Istituto, con tempi di risposta dichiarati nell'informativa; la revoca non comporta penalizzazioni e i dati già raccolti sono trattati secondo quanto dichiarato nell'informativa.],
 )
@@ -1195,18 +1197,22 @@ Prima dell'inizio delle attività devono essere predisposti:
 + Modulo di consenso, se la base giuridica scelta lo richiede (esercenti la responsabilità genitoriale e assenso dello studente; studente maggiorenne per sé);
 + Aggiornamento del Registro dei Trattamenti dell'Istituto;
 + Valutazione d'impatto sulla protezione dei dati (DPIA, art. 35 GDPR): con minori, tecnologia innovativa e valutazione formativa sistematica è con ogni probabilità necessaria; si effettua salvo motivata valutazione contraria del DPO, documentata;
-+ Linee guida per gli studenti sull'uso esclusivo di dati sintetici o di fantasia.
++ Linee guida per gli studenti sull'uso esclusivo di dati sintetici o di fantasia;
++ Fascicolo documentale del Dirigente (Allegato tecnico, §6): verbale di autorizzazione dell'iniziativa, valutazione di maturità del #emph[deployer], formazione e informativa agli utenti, DPIA, elenco dei docenti autorizzati, dichiarazioni di conformità dei partner tecnologici (scuola e IA), log e report di audit, verbale di cancellazione;
++ Registrazione dell'iniziativa nel Servizio Digitale sull'IA della Piattaforma Unica (art. 7, comma 2, DM 215/2026);
++ Canale dedicato per chiarimenti e segnalazioni di malfunzionamenti e bias, e forme di confronto con rappresentanze di studenti e famiglie (art. 6, comma 4).
 
 #horizontalrule
 
 == Misure di sicurezza tecniche e organizzative
 <sec-misure-sicurezza>
-=== Pilota 1 (Google Classroom + Gemini)
-<pilota-1-google-classroom-gemini>
-- Utilizzo esclusivo degli account istituzionali Google Workspace for Education.
-- Condivisione delle Gem solo all'interno dell'organizzazione scolastica.
-- Gli studenti scaricano le trascrizioni e le consegnano come allegati al compito in Classroom.
-- Nessun dato personale reale viene inserito nelle tracce o nei prompt.
+=== Pilota 1 (Gemini con utenze pseudonimizzate)
+<pilota-1-gemini-con-utenze-pseudonimizzate>
+- #strong[Accesso al sistema di IA solo con utenze pseudonimizzate] create dalla scuola (art. 6, commi 10--12, DM 215/2026): l'account istituzionale nominativo dello studente non accede a Gemini, perché renderebbe il dialogo attribuibile dal fornitore. La tabella di transcodifica sta nel Dominio A; il fornitore (Dominio B) riceve solo l'ID pseudonimo e attributi tecnici minimi.
+- Condivisione delle Gem solo all'interno dell'organizzazione scolastica, verso le sole utenze pseudonimizzate del pilota.
+- Le trascrizioni sono consegnate con il solo ID pseudonimo, fuori da canali nominativi (la consegna in Classroom con account nominativo ricongiungerebbe identità e dialogo): il canale di raccolta pseudonimizzato va definito prima dell'avvio.
+- Prompt non identificativi (Allegato tecnico, §8): divieto di nomi, iniziali, dati su salute, BES/DSA, PEI/PDP, rendimento individuale, episodi o combinazioni (classe, plesso, data) che rendano riconoscibile una persona; sensibilizzazione degli studenti prima e durante le attività; il docente interrompe l'uso se vengono inseriti dati personali.
+- Informazione agli studenti, alla prima interazione, che stanno interagendo con un sistema di IA, con capacità e limiti (art. 50 AI Act; art. 6, comma 3, DM 215/2026): il requisito di non-persona del protocollo (#ref(<sec-ia-benessere>, supplement: [Sezione])) ne è l'attuazione dialogica.
 
 === Piloti successivi (Ollama e stack locale)
 <piloti-successivi-ollama-e-stack-locale>
@@ -1239,10 +1245,38 @@ In ogni caso:
 
 #horizontalrule
 
+== DM 215/2026: recepimento e verifica di fattibilità
+<sec-dm215>
+Il DM 215/2026 non obbliga le scuole a usare l'IA: le istituzioni, nella loro autonomia didattica e organizzativa, «possono ricorrere» a soluzioni basate su IA (art. 4, comma 1), sotto sorveglianza umana (art. 3, comma 1). Tra gli impieghi esemplificativi l'art. 4, comma 2, elenca espressamente il #strong[supporto nel tutoraggio e nella facilitazione dell'apprendimento cooperativo mediante chatbot che pongono domande e propongono argomentazioni] (lett. d) e la promozione dell'autonomia tramite chatbot educativi e piattaforme di tutoraggio personalizzato (lett. f): il caso d'uso di Socratic-DB è quindi tra quelli contemplati, a condizione di rispettare le prescrizioni operative. Il decreto si coordina con AI Act, legge 23 settembre 2025, n.~132 @legge1322025, Codice dell'Amministrazione Digitale, GDPR e Codice privacy (art. 3, comma 2).
+
+Le prescrizioni rilevanti e lo stato di Socratic-DB rispetto a ciascuna:
+
+#table(
+  columns: (50%, 50%),
+  align: (auto,auto,),
+  table.header([Prescrizione (DM 215/2026 e Allegato tecnico)], [Stato e azione richiesta],),
+  table.hline(),
+  [Pratiche vietate: astensione dai sistemi dell'art. 5 AI Act, in particolare inferenza delle emozioni (art. 5, commi 1--2)], [#strong[Conforme per disegno]: il tutor non inferisce emozioni, personalità o fragilità; il divieto è anche regola dei prompt (Allegato, §8.1). Nessuna azione.],
+  [Alto rischio: particolare attenzione ai sistemi dell'Allegato III AI Act, inclusa la valutazione dei risultati di apprendimento anche per orientare il processo; se alto rischio, obblighi del Capo III (art. 5, commi 3--5). L'Allegato (§5) classifica a basso rischio il feedback immediato che non determina la valutazione finale, ad alto rischio valutazione e feedback su compiti che contribuiscono alla valutazione finale], [#strong[Da chiudere con il DPO]: la checklist formativa orienta il percorso e il feedback riguarda elaborati che possono concorrere alla valutazione del docente. Finché la classificazione non è documentata, il sistema si progetta come se potesse ricadervi (supervisione umana, registrazione, informazione).],
+  [Sorveglianza umana e centralità della persona (artt. 3 e 6)], [#strong[Conforme per disegno]: valutazione sommativa al docente, prova di trasferimento su carta, tutor senza voti.],
+  [Alfabetizzazione IA del personale (art. 6, comma 2; art. 4 AI Act; art. 14, comma 3, L. 132/2025)], [#strong[Azione]: formazione documentata degli sperimentatori prima dell'avvio, nel fascicolo del Dirigente.],
+  [Trasparenza: informare gli utenti alla prima interazione, documentazione aggiornata, tracciabilità, monitoraggio periodico di conformità e bias (art. 6, comma 3)], [#strong[Parzialmente conforme]: informazione e non-persona previste; da predisporre documentazione d'uso per studenti e famiglie, registrazione delle interazioni e piano di monitoraggio.],
+  [Confronto con studenti e famiglie; canale per chiarimenti e segnalazioni (art. 6, commi 4--5)], [#strong[Azione]: attivare canale dedicato e momenti di confronto; reportistica anonima e aggregata alla comunità scolastica.],
+  [Utenze pseudonimizzate degli studenti, tabella di transcodifica nel Dominio A, accesso solo a Dirigente e docenti interessati, nessuna reidentificazione da parte di personale ATA o fornitori (art. 6, commi 10--12 e 14; Allegato, §§2, 4, 10--11)], [#strong[Non conforme nella configurazione originaria del Pilota 1] (account istituzionali nominativi e consegne in Classroom): richiede utenze pseudonimizzate dedicate, token CSPRNG, tabella nel registro o in repository protetto con ACL nominative, MFA e log delle consultazioni, dichiarazione del partner tecnologico della scuola. È la principale condizione di fattibilità del Pilota 1.],
+  [Nessun trasferimento fuori dal SEE, salvo artt. 45 ss. GDPR (art. 6, comma 13); infrastrutture UE/SEE nella dichiarazione del partner IA (Allegato, §14)], [#strong[Da verificare per Gemini]: acquisire evidenze su localizzazione, sub-responsabili e trasferimenti; se il fornitore non può attestarle, il Pilota 1 su Gemini non è fattibile in questa forma e si valuta l'inversione dei piloti (stack locale prima).],
+  [Cancellazione irreversibile a fine anno scolastico (art. 6, comma 15; Allegato, §12)], [#strong[Azione]: pianificare cancellazione di transcodifica, prompt, output e log, con verbale e attestazioni dei partner.],
+  [Prompt non identificativi, sensibilizzazione, interruzione in caso di inserimento di dati personali (art. 6, comma 16; Allegato, §8)], [#strong[Conforme con azione didattica]: regole già nel protocollo; da tradurre in informazione alla classe e vigilanza del docente.],
+  [Garanzie dei fornitori: sicurezza, affidabilità, trasparenza, esclusione dell'addestramento su prompt e output, dichiarazioni di conformità dei due partner (art. 6, commi 8--9 e 17; Allegato, §§7, 13--14)], [#strong[Da acquisire]: per Gemini, evidenze contrattuali e documentali (termini Workspace for Education, DPA art. 28, non addestramento); per il registro elettronico, dichiarazione del partner della scuola sulla separazione dei domini.],
+  [Fascicolo documentale del Dirigente e checklist finale (Allegato, §§5--6 e 15.3); classe pilota per testare la separazione dei domini (Allegato, §5)], [#strong[Azione]: il Pilota 1 con cinque studenti è coerente con l'avvio su classe pilota raccomandato; fascicolo da predisporre prima dell'avvio.],
+  [Registrazione dell'iniziativa in Piattaforma Unica (art. 7, comma 2)], [#strong[Azione]: adempimento a carico dell'istituzione all'avvio.],
+  [Non discriminazione e accessibilità (art. 6, commi 19--20)], [#strong[Da verificare]: accessibilità degli strumenti e alternative equivalenti; inclusione BES/DSA senza inserire dati di salute o PEI/PDP nei prompt.],
+)
+#strong[Esito della verifica.] Il progetto è fattibile nel quadro del DM 215/2026 e il suo caso d'uso è tra quelli esplicitamente contemplati; non è invece fattibile, senza modifiche, il Pilota 1 nella configurazione originaria con account nominativi. Le condizioni sono, in ordine: (1) utenze pseudonimizzate con separazione dei domini A/B e canale di consegna pseudonimizzato; (2) evidenze del fornitore IA su non addestramento, localizzazione UE/SEE o base per i trasferimenti, conservazione e cancellazione; (3) classificazione AI Act documentata con il DPO e, se alto rischio, adempimenti del Capo III; (4) fascicolo del Dirigente completo, DPIA, formazione, informativa, canale di segnalazione e registrazione in Piattaforma Unica. Se le condizioni (1) o (2) non sono ottenibili con Gemini in Workspace for Education, l'alternativa conforme è anticipare lo stack locale (Ollama on-premise), dove fornitore esterno e trasferimenti vengono meno e la separazione dei domini è interna all'istituzione, a fronte di oneri di gestione e di qualificazione dell'istituzione come #emph[deployer] --- e, per le componenti sviluppate internamente, da valutare con il DPO anche come fornitore.
+
 == Governance e responsabilità
 <governance-e-responsabilità>
 - #strong[DPO di Istituto]: già nominato; coinvolto preventivamente per base giuridica, informativa, consenso, DPIA e classificazione AI Act.
-- #strong[Dirigente Scolastica]: autorizzazione formale all'avvio della sperimentazione.
+- #strong[Dirigente Scolastica]: governo dell'iniziativa ai sensi del DM 215/2026 (Allegato tecnico, §5): verbale di autorizzazione, fascicolo documentale, checklist finale, registrazione in Piattaforma Unica.
 - #strong[Docenti sperimentatori e correttore]: responsabilità didattica e di corretta gestione dei dati pseudonimizzati; numero, ruoli e ore sono definiti nel protocollo di sperimentazione (#ref(<sec-protocollo-sperimentazione>, supplement: [Capitolo])) e vanno riconciliati con l'organico reale prima dell'avvio.
 - #strong[Volontarietà]: ogni studente può partecipare o ritirarsi in qualsiasi momento senza penalizzazioni, con attività alternativa equivalente; la prova di trasferimento è la stessa per tutti e il voto non dipende dalla partecipazione al pilota.
 
@@ -1284,7 +1318,7 @@ La sperimentazione è proposta e avviata presso un Istituto di Istruzione Superi
 - Periodo: inizio del secondo quadrimestre (#strong[febbraio--marzo])
 - Durata: #strong[6--8 ore] in classe con il tutor + #strong[2 ore] di prova di trasferimento + eventuali #strong[2--4 ore] di lavoro domestico
 - Hardware Pilota 2: workstation di laboratorio con 6 GB di VRAM (dettagli in Appendice A)
-- Cloud: Google Workspace for Education con Gemini (uso subordinato a conferma del DPO)
+- Cloud: Google Workspace for Education con Gemini e #strong[utenze pseudonimizzate] ai sensi del DM 215/2026 (uso subordinato a verifica di fattibilità e conferma del DPO, #ref(<sec-dm215>, supplement: [Sezione]))
 - Risorse umane: docenti sperimentatori e correttore interno, in numero da riconciliare con l'organico reale prima dell'avvio (v. Ruoli)
 - Rubrica analitica condivisa: dimensioni, scala e soglie vanno allegate al protocollo prima dell'avvio; «disponibile tra i docenti» non basta per la replicabilità
 
@@ -1359,7 +1393,7 @@ Pre-test, post-test e prova di trasferimento usano tracce parallele costruite su
 <progressione-a-piloti>
 La sperimentazione procede per fasi successive. Il dettaglio di configurazione (Gem, Modelfile, stack) è nelle #strong[appendici tecniche]\; qui si riporta solo il senso organizzativo.
 
-+ #strong[Pilota 1 -- Avvio senza infrastruttura dedicata] (predisposto, #strong[non ancora avviato con studenti]: avvio subordinato ad autorizzazione della Dirigente, parere del DPO e consensi): uso di Gemini tramite Google Classroom, con istruzioni socratiche. Non richiede installazioni locali. In questa fase il «sistema» è un #strong[protocollo didattico con LLM] (Gem + disciplina del docente), non ancora un #emph[Intelligent Tutoring System]: mancano controlli deterministici, orchestratore e log istituzionali automatici.
++ #strong[Pilota 1 -- Avvio senza infrastruttura dedicata] (predisposto, #strong[non ancora avviato con studenti]: avvio subordinato ad autorizzazione della Dirigente, parere del DPO e consensi): uso di Gemini con istruzioni socratiche e utenze pseudonimizzate create dalla scuola, con separazione dei domini e consegna pseudonimizzata delle trascrizioni (DM 215/2026, #ref(<sec-dm215>, supplement: [Sezione])). Non richiede installazioni locali, ma richiede le evidenze del fornitore e il fascicolo documentale del Dirigente. In questa fase il «sistema» è un #strong[protocollo didattico con LLM] (Gem + disciplina del docente), non ancora un #emph[Intelligent Tutoring System]: mancano controlli deterministici, orchestratore e log istituzionali automatici.
 + #strong[Pilota 2 -- Feasibility check del modello locale]: stesso ruolo maieutico del tutor, eseguito su workstation dell'Istituto (Ollama / modello quantizzato, obiettivo 6 GB VRAM), quando i criteri di passaggio del Pilota 1 sono soddisfatti. Il Pilota 2 #strong[non] è un tutor di produzione: serve a misurare contesto utile, latenza, qualità della risposta e tenuta maieutica sul hardware disponibile.
 + #strong[Collaborazione di ricerca Health School]: la sperimentazione si colloca nel progetto Health School, con la ricercatrice Martina Bacaro (Università di Bologna) per il disegno e l'analisi e la docente Catia Mastantuono coinvolta nell'Istituto. Ruoli e accessi ai dati vanno fissati prima dell'avvio: l'Istituto è titolare del trattamento, i partner accedono solo a dati anonimizzati salvo diversa qualificazione documentata con il DPO; analisi e relazione sono firmate congiuntamente secondo gli accordi del progetto. Un eventuale pilota intermedio di validazione tecnica (checklist, parser leggero, test di non-fuga) può aggiungersi senza stack completo.
 + #strong[Piloti 3 e 4 -- Controlli automatici e stack più completo]: solo dopo il consolidamento dei piloti precedenti e, preferibilmente, con capacità di sviluppo software che il solo organico scolastico non garantisce in tempi brevi.
@@ -1407,7 +1441,7 @@ Le 6--8 ore sono 3--4 moduli da 2 ore: pre-test e post-test occupano parte del p
 
 === Lavoro domestico e scenari di esecuzione locale
 <lavoro-domestico-e-scenari-di-esecuzione-locale>
-#strong[Fase attuale (Pilota 1).] \ Il lavoro domestico (indicativamente 2--4 ore) consiste nell'uso della #strong[Gem istituzionale] di Gemini, con le stesse istruzioni socratiche impiegate in classe. È #strong[incoraggiato], non obbligatorio e #strong[non controllabile] ora per ora. L'ancoraggio all'autonomia resta la prova di trasferimento su carta, senza dispositivi elettronici.
+#strong[Fase attuale (Pilota 1).] \ Il lavoro domestico (indicativamente 2--4 ore) consiste nell'uso della Gem di Gemini con l'#strong[utenza pseudonimizzata] del pilota, con le stesse istruzioni socratiche impiegate in classe. È #strong[incoraggiato], non obbligatorio e #strong[non controllabile] ora per ora. L'ancoraggio all'autonomia resta la prova di trasferimento su carta, senza dispositivi elettronici.
 
 #strong[Scenario evolutivo.] \ Se in seguito saranno rilasciati in modo aperto il Modelfile Ollama, immagini Docker o un runtime minimo dello stack, diventa tecnicamente prevedibile l'esecuzione del tutor sul #strong[dispositivo dello studente] (notebook/PC con GPU consumer, NPU integrate, architetture a memoria unificata). In quel caso:
 
@@ -1481,7 +1515,7 @@ Base giuridica, informativa, consensi, DPIA, pseudonimizzazione, conservazione e
   align: (auto,auto,),
   table.header([Periodo], [Attività],),
   table.hline(),
-  [Gennaio], [Informativa e consensi; formazione degli sperimentatori; affinamento e congelamento Gem; parere DPO su Gemini e classificazione AI Act],
+  [Gennaio], [Informativa e consensi; formazione degli sperimentatori; affinamento e congelamento Gem; verifica DM 215/2026 (utenze pseudonimizzate, evidenze fornitore, fascicolo del Dirigente), parere DPO su Gemini e classificazione AI Act; registrazione in Piattaforma Unica],
   [Febbraio], [Avvio Pilota 1 (classe quinta SIA, 5 studenti): pre-test + attività],
   [Febbraio -- marzo], [Completamento 6--8 ore; post-test e autodichiarazione],
   [Marzo -- aprile], [Prova di trasferimento (2 h, a 3--4 settimane dalla fine delle attività, verificando il calendario reale della quinta in vista dell'Esame di Stato); correzione pseudonimizzata; prime analisi descrittive caso per caso],

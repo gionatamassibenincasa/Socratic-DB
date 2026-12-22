@@ -33,7 +33,7 @@ La sperimentazione è proposta e avviata presso un Istituto di Istruzione Superi
 - Periodo: inizio del secondo quadrimestre (**febbraio–marzo**)
 - Durata: **6–8 ore** in classe con il tutor + **2 ore** di prova di trasferimento + eventuali **2–4 ore** di lavoro domestico
 - Hardware Pilota 2: workstation di laboratorio con 6 GB di VRAM (dettagli in Appendice A)
-- Cloud: Google Workspace for Education con Gemini (uso subordinato a conferma del DPO)
+- Cloud: Google Workspace for Education con Gemini e **utenze pseudonimizzate** ai sensi del DM 215/2026 (uso subordinato a verifica di fattibilità e conferma del DPO, @sec-dm215)
 - Risorse umane: docenti sperimentatori e correttore interno, in numero da riconciliare con l'organico reale prima dell'avvio (v. Ruoli)
 - Rubrica analitica condivisa: dimensioni, scala e soglie vanno allegate al protocollo prima dell'avvio; «disponibile tra i docenti» non basta per la replicabilità
 
@@ -105,7 +105,7 @@ Pre-test, post-test e prova di trasferimento usano tracce parallele costruite su
 
 La sperimentazione procede per fasi successive. Il dettaglio di configurazione (Gem, Modelfile, stack) è nelle **appendici tecniche**; qui si riporta solo il senso organizzativo.
 
-1. **Pilota 1 – Avvio senza infrastruttura dedicata** (predisposto, **non ancora avviato con studenti**: avvio subordinato ad autorizzazione della Dirigente, parere del DPO e consensi): uso di Gemini tramite Google Classroom, con istruzioni socratiche. Non richiede installazioni locali. In questa fase il «sistema» è un **protocollo didattico con LLM** (Gem + disciplina del docente), non ancora un *Intelligent Tutoring System*: mancano controlli deterministici, orchestratore e log istituzionali automatici.
+1. **Pilota 1 – Avvio senza infrastruttura dedicata** (predisposto, **non ancora avviato con studenti**: avvio subordinato ad autorizzazione della Dirigente, parere del DPO e consensi): uso di Gemini con istruzioni socratiche e utenze pseudonimizzate create dalla scuola, con separazione dei domini e consegna pseudonimizzata delle trascrizioni (DM 215/2026, @sec-dm215). Non richiede installazioni locali, ma richiede le evidenze del fornitore e il fascicolo documentale del Dirigente. In questa fase il «sistema» è un **protocollo didattico con LLM** (Gem + disciplina del docente), non ancora un *Intelligent Tutoring System*: mancano controlli deterministici, orchestratore e log istituzionali automatici.
 2. **Pilota 2 – Feasibility check del modello locale**: stesso ruolo maieutico del tutor, eseguito su workstation dell’Istituto (Ollama / modello quantizzato, obiettivo 6 GB VRAM), quando i criteri di passaggio del Pilota 1 sono soddisfatti. Il Pilota 2 **non** è un tutor di produzione: serve a misurare contesto utile, latenza, qualità della risposta e tenuta maieutica sul hardware disponibile.
 3. **Collaborazione di ricerca Health School**: la sperimentazione si colloca nel progetto Health School, con la ricercatrice Martina Bacaro (Università di Bologna) per il disegno e l'analisi e la docente Catia Mastantuono coinvolta nell'Istituto. Ruoli e accessi ai dati vanno fissati prima dell'avvio: l'Istituto è titolare del trattamento, i partner accedono solo a dati anonimizzati salvo diversa qualificazione documentata con il DPO; analisi e relazione sono firmate congiuntamente secondo gli accordi del progetto. Un eventuale pilota intermedio di validazione tecnica (checklist, parser leggero, test di non-fuga) può aggiungersi senza stack completo.
 4. **Piloti 3 e 4 – Controlli automatici e stack più completo**: solo dopo il consolidamento dei piloti precedenti e, preferibilmente, con capacità di sviluppo software che il solo organico scolastico non garantisce in tempi brevi.
@@ -151,7 +151,7 @@ Le 6–8 ore sono 3–4 moduli da 2 ore: pre-test e post-test occupano parte del
 ### Lavoro domestico e scenari di esecuzione locale
 
 **Fase attuale (Pilota 1).**  
-Il lavoro domestico (indicativamente 2–4 ore) consiste nell’uso della **Gem istituzionale** di Gemini, con le stesse istruzioni socratiche impiegate in classe. È **incoraggiato**, non obbligatorio e **non controllabile** ora per ora. L’ancoraggio all’autonomia resta la prova di trasferimento su carta, senza dispositivi elettronici.
+Il lavoro domestico (indicativamente 2–4 ore) consiste nell’uso della Gem di Gemini con l'**utenza pseudonimizzata** del pilota, con le stesse istruzioni socratiche impiegate in classe. È **incoraggiato**, non obbligatorio e **non controllabile** ora per ora. L’ancoraggio all’autonomia resta la prova di trasferimento su carta, senza dispositivi elettronici.
 
 **Scenario evolutivo.**  
 Se in seguito saranno rilasciati in modo aperto il Modelfile Ollama, immagini Docker o un runtime minimo dello stack, diventa tecnicamente prevedibile l’esecuzione del tutor sul **dispositivo dello studente** (notebook/PC con GPU consumer, NPU integrate, architetture a memoria unificata). In quel caso:
@@ -223,7 +223,7 @@ Base giuridica, informativa, consensi, DPIA, pseudonimizzazione, conservazione e
 
 | Periodo | Attività |
 |---------|----------|
-| Gennaio | Informativa e consensi; formazione degli sperimentatori; affinamento e congelamento Gem; parere DPO su Gemini e classificazione AI Act |
+| Gennaio | Informativa e consensi; formazione degli sperimentatori; affinamento e congelamento Gem; verifica DM 215/2026 (utenze pseudonimizzate, evidenze fornitore, fascicolo del Dirigente), parere DPO su Gemini e classificazione AI Act; registrazione in Piattaforma Unica |
 | Febbraio | Avvio Pilota 1 (classe quinta SIA, 5 studenti): pre-test + attività |
 | Febbraio – marzo | Completamento 6–8 ore; post-test e autodichiarazione |
 | Marzo – aprile | Prova di trasferimento (2 h, a 3–4 settimane dalla fine delle attività, verificando il calendario reale della quinta in vista dell'Esame di Stato); correzione pseudonimizzata; prime analisi descrittive caso per caso |
