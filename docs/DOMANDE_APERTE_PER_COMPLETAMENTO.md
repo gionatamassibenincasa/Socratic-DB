@@ -1,9 +1,10 @@
 # Checklist pre-avvio e questioni aperte
 
-Stato al 22 dicembre 2026. Le decisioni consolidate sono nei documenti principali; qui restano solo i punti da chiudere, con responsabile e scadenza da assegnare. Sintesi esecutiva e lettera di trasmissione sono state prodotte e non compaiono più in elenco.
+Stato al 23 dicembre 2026. Le decisioni consolidate sono nei documenti principali; qui restano solo i punti da chiudere, con responsabile e scadenza da assegnare. Sintesi esecutiva e lettera di trasmissione sono state prodotte e non compaiono più in elenco.
 
 ## Da chiudere prima dell'avvio del Pilota 1
 
+- [ ] **Verifica di fattibilità DM 215/2026** (@sec-dm215): utenze pseudonimizzate con separazione domini A/B e canale di consegna pseudonimizzato; evidenze Google su non addestramento, localizzazione UE/SEE o base per i trasferimenti, conservazione e cancellazione; dichiarazione del partner del registro elettronico; fascicolo del Dirigente e registrazione in Piattaforma Unica. Se non ottenibili: valutare inversione dei piloti (stack locale prima).
 - [ ] **Parere DPO su Gemini for Education** con minori, base giuridica, DPIA e classificazione AI Act (cap. 06): documentare l'esito.
 - [ ] **Informativa e consenso**: verificare se esiste un modello d'Istituto riutilizzabile o redigerli ad hoc (consenso degli esercenti la responsabilità genitoriale, assenso dello studente).
 - [ ] **Rubrica analitica**: allegarla al protocollo con dimensioni, scala e soglie; verificare la copertura di glossario, modello E/R, modello relazionale e prova di trasferimento.
@@ -12,7 +13,7 @@ Stato al 22 dicembre 2026. Le decisioni consolidate sono nei documenti principal
 - [ ] **Ruoli e ore**: riconciliare numero di sperimentatori, correttore e ore extracurricolari con l'organico reale; fissare ruoli Health School e accessi ai dati.
 - [ ] **Delibere**: verificare se, oltre ad autorizzazione della Dirigente e parere DPO, servono delibere di Collegio dei Docenti o Consiglio di Istituto.
 - [ ] **Comunicazione alle famiglie**: valutare, oltre all'informativa formale, una comunicazione discorsiva sul senso pedagogico del progetto.
-- [ ] **Gem**: creazione da account istituzionale, condivisione solo interna, versione del modello e data di congelamento delle istruzioni registrate.
+- [ ] **Gem**: creazione da account istituzionale, condivisione solo interna verso le utenze pseudonimizzate del pilota, versione del modello e data di congelamento delle istruzioni registrate.
 
 ## Decisioni didattiche residue
 
