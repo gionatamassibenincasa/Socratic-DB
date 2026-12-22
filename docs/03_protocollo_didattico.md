@@ -84,7 +84,7 @@ Regole recepite:
 
 Regole non recepite:
 
-- **Nessuna deroga «dimmelo e basta».** Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico: offre un principio teorico (L3) o un esempio isomorfo su altro dominio (L4). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
+- **Nessuna deroga «dimmelo e basta».** Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico e non salta i livelli: resta al livello corrente e offre al massimo il passo successivo consentito dalla progressione e dal livello massimo del docente (principio teorico L3 solo se raggiunto per progressione o richiesto da L2; esempio isomorfo L4 solo dopo L3 o su richiesta motivata da L3). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
 - **Nessuna mappa numerica delle competenze rivolta allo studente.** Livelli 0–5 e percentuali di padronanza sono sostituiti dalla checklist descrittiva (@sec-padronanza), coerente con il divieto di voti e punteggi.
 - **Nessuna valutazione finale del tutor.** L'accertamento resta la prova di trasferimento su carta, valutata dal docente.
 
