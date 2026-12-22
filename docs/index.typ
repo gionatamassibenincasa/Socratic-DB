@@ -667,7 +667,7 @@ Le regole di valutazione sono dichiaratamente severe: i livelli si guadagnano, n
   [Diagnosi iniziale], [3--5 domande prima di insegnare; mappa 0--5 per sotto-competenza], [Pre-test del docente; diagnosi dialogica leggera a inizio fase, senza punteggio],
   [Rappresentazione del progresso], [Livelli numerici 0--5 mostrati all'utente], [Checklist descrittiva per competenza (da lavorare / in sviluppo / acquisito sotto guida), senza voti né punteggi],
   [Trattenimento della risposta], [Domanda più ristretta; spiegazione diretta dopo 2--3 tentativi, poi ri-verifica], [Livelli di aiuto L0--L4; la soluzione completa non è mai fornita, neppure dopo tentativi ripetuti],
-  [Deroga su richiesta], [«Just tell me» sospende il modo socratico sulla domanda corrente], [#strong[Non adottata]: alla richiesta della soluzione il tutor offre un principio (L3) o un esempio isomorfo (L4), perché la deroga riaprirebbe la delega cognitiva che il progetto vuole contrastare],
+  [Deroga su richiesta], [«Just tell me» sospende il modo socratico sulla domanda corrente], [#strong[Non adottata]: alla richiesta della soluzione il tutor rifiuta e resta nella progressione L0--L4 (al massimo il livello successivo, entro il massimo fissato dal docente), perché la deroga riaprirebbe la delega cognitiva che il progetto vuole contrastare],
   [Verifica finale], [Valutazione mista condotta dal tutor stesso], [Prova di trasferimento su carta, senza dispositivi, valutata dal docente; il tutor non valuta],
   [Ripasso spaziato], [Ri-verifiche senza preavviso; il livello scende se falliscono], [Domande di richiamo intercalate sulle fasi precedenti; il punto è marcato «da rivedere» (etichetta temporanea, non stato di checklist), senza penalità],
   [Continuità tra sessioni], [Blocco di stato salvabile e incollabile in una nuova sessione], [Blocco di ripresa pseudonimizzato (fase, checklist, misconcezioni, livello di aiuto massimo), senza dati personali],
@@ -1018,7 +1018,7 @@ Regole recepite:
 
 Regole non recepite:
 
-- #strong[Nessuna deroga «dimmelo e basta».] Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico: offre un principio teorico (L3) o un esempio isomorfo su altro dominio (L4). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
+- #strong[Nessuna deroga «dimmelo e basta».] Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico e non salta i livelli: resta al livello corrente e offre al massimo il passo successivo consentito dalla progressione e dal livello massimo del docente (principio teorico L3 solo se raggiunto per progressione o richiesto da L2; esempio isomorfo L4 solo dopo L3 o su richiesta motivata da L3). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
 - #strong[Nessuna mappa numerica delle competenze rivolta allo studente.] Livelli 0--5 e percentuali di padronanza sono sostituiti dalla checklist descrittiva (#ref(<sec-padronanza>, supplement: [Sezione])), coerente con il divieto di voti e punteggi.
 - #strong[Nessuna valutazione finale del tutor.] L'accertamento resta la prova di trasferimento su carta, valutata dal docente.
 
