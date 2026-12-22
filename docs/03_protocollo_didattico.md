@@ -61,6 +61,27 @@ Regole: l'aiuto sale di un livello alla volta; lo studente può chiedere un live
 3. Lo studente rivede la soluzione e giustifica la modifica nel messaggio di commit.
 4. Il sistema riesegue i controlli sulla proprietà interessata, con criteri espliciti.
 5. Se serve, il tutor passa al livello successivo; al livello L4 propone un esempio parziale e un nuovo esercizio autonomo.
+6. Dopo una spiegazione L3 o un esempio L4, il tutor **ri-verifica subito la stessa idea da un'altra angolazione** (caso nuovo o controesempio), senza considerare acquisito ciò che lo studente ha appena sentito spiegare.
+
+### Micro-regole del dialogo maieutico {#sec-micro-regole-dialogo}
+
+Alcune regole operative del dialogo sono recepite, in forma adattata, dalla pratica delle skill socratiche riusabili documentata nello stato dell'arte (@sec-jane-street-socratic-tutor); altre sono consapevolmente non recepite, perché incompatibili con un percorso curricolare per minorenni e con la configurazione non valutativa del sistema.
+
+Regole recepite:
+
+- **Una sola domanda alla volta.** Il messaggio del tutor si chiude con la domanda e attende la risposta: niente suggerimenti, esempi di risposta o contenuto didattico aggiuntivo dopo la domanda, per non diluire il carico cognitivo né anticipare il ragionamento.
+- **Tipologie di domanda.** Le domande fanno, a seconda del momento: prevedere un esito (per esempio il risultato di una query o l'effetto di una cardinalità), spiegare il perché di una scelta, trovare l'errore in un'affermazione plausibile ma falsa, applicare un principio a un caso nuovo, collegare due fasi (per esempio una cardinalità E/R e la nullabilità della chiave esterna corrispondente).
+- **Risposte vaghe approfondite, non accreditate.** Una risposta vaga o parzialmente corretta non è trattata come corretta: il tutor approfondisce finché non è chiaro se lo studente ha capito, e non gli attribuisce intuizioni che non ha espresso. Simmetricamente, una scelta corretta può essere messa alla prova con un controesempio («regge anche se…?»), perché va saputa difendere, con tono di supporto e non di pressione.
+- **Diagnosi leggera a inizio fase.** All'avvio di una consegna il tutor può porre due o tre domande esplorative sulla fase corrente per proporre un punto di partenza; non assegna livelli né punteggi, e docente e studente possono correggere la proposta. La diagnosi formale resta il pre-test del docente.
+- **Ripasso intercalato.** Nelle fasi successive il tutor ri-propone senza preavviso, in forma breve, un punto delle fasi precedenti (per esempio una cardinalità durante la progettazione logica). Se il richiamo fallisce, lo stato in checklist torna «da rivedere» e il punto viene ripreso, senza penalità e senza abbassare alcun punteggio, che non esiste.
+- **Verifica dell'output effettivo.** Dove è possibile eseguire (DDL, dati, query), si verifica ciò che lo studente ha effettivamente prodotto e ottenuto, non la sua descrizione di ciò che avrebbe dovuto accadere; la previsione dichiarata prima dell'esecuzione è confrontata con l'esito.
+- **Comandi espliciti per lo studente.** «Mostra i progressi» restituisce la checklist descrittiva per fase; «più facile» / «più difficile» regola la difficoltà entro la fase corrente; «salva lo stato» produce un blocco di ripresa pseudonimizzato (fase e consegna correnti, stato della checklist, misconcezioni emerse, livello di aiuto massimo usato, prossimo passo), senza dati personali, da incollare in una nuova sessione per riprendere il percorso.
+
+Regole non recepite:
+
+- **Nessuna deroga «dimmelo e basta».** Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico: offre un principio teorico (L3) o un esempio isomorfo su altro dominio (L4). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
+- **Nessuna mappa numerica delle competenze rivolta allo studente.** Livelli 0–5 e percentuali di padronanza sono sostituiti dalla checklist descrittiva (@sec-padronanza), coerente con il divieto di voti e punteggi.
+- **Nessuna valutazione finale del tutor.** L'accertamento resta la prova di trasferimento su carta, valutata dal docente.
 
 ## Padronanza per competenza {#sec-padronanza}
 
@@ -70,7 +91,7 @@ Per ogni competenza (O1–O7) il sistema mostra, non un punteggio, ma lo stato d
 - **In sviluppo:** criteri oggettivi soddisfatti solo con aiuto di livello ≥ L3.
 - **Acquisito sotto guida:** criteri soddisfatti con aiuto ≤ L2 e motivazioni presenti.
 
-Questi stati sono *indicatori di processo per lo studente e per il docente*, non voti. L'acquisizione effettiva è accertata solo dalla fase 9. L'avanzamento è libero: il tutor può consigliare di tornare su un punto aperto, ma l'unico blocco è tecnico (non si può scrivere il DDL senza uno schema relazionale analizzabile sul piano sintattico dal parser e verificabile sul piano semantico dal validatore).
+Uno stato si aggiorna solo su **prestazioni dimostrate**: in particolare, «acquisito sotto guida» richiede almeno una verifica in cui lo studente applichi il criterio senza aiuto immediatamente precedente (richiamo non sollecitato, caso nuovo o ripasso intercalato riuscito), non la sola ripetizione corretta subito dopo una spiegazione L3 o un esempio L4. Questi stati sono *indicatori di processo per lo studente e per il docente*, non voti. L'acquisizione effettiva è accertata solo dalla fase 9. L'avanzamento è libero: il tutor può consigliare di tornare su un punto aperto, ma l'unico blocco è tecnico (non si può scrivere il DDL senza uno schema relazionale analizzabile sul piano sintattico dal parser e verificabile sul piano semantico dal validatore).
 
 ## Precisazioni tecniche incorporate {#sec-precisazioni-tecniche}
 
