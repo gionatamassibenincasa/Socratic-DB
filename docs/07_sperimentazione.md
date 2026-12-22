@@ -206,7 +206,7 @@ Tracce da catalogo Seconda Prova (Esame di Stato), prove d’Istituto, tracce ge
 
 **Fedeltà del dialogo maieutico** (su campione di trascrizioni, con griglia di codifica condivisa)
 
-- Quota di turni del tutor con una sola domanda e senza contenuto aggiuntivo dopo la domanda
+- Quota di turni con domanda (L1–L4) con una sola domanda e senza contenuto aggiuntivo dopo la domanda; i turni L0 contengono solo l'esito sintetico
 - Presenza di ri-verifica da altra angolazione dopo interventi L3–L4
 - Occorrenze di ripasso intercalato di fasi precedenti e loro esito
 - Approfondimento delle risposte vaghe o parziali (anziché accreditarle come corrette)
