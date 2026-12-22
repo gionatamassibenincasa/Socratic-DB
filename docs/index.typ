@@ -451,7 +451,7 @@
   title: [Socratic-DB],
   subtitle: [Tutor socratico per la progettazione di basi di dati relazionali],
   author: "Gionata Massi",
-  date: "2026-11-13",
+  date: "2026-12-22",
   lang: "it",
   main-color: brand-color.at("primary", default: blue),
   logo: {
@@ -548,17 +548,17 @@ I #strong[dettagli di infrastruttura e implementazione] (architettura, formati d
 <sec-stato-arte>
 == Introduzione e contesto
 <sec-introduzione-contesto>
-L'introduzione dei modelli linguistici di grandi dimensioni (#emph[Large Language Models], LLM) nella didattica dell'informatica ha aperto nuove prospettive per la generazione di spiegazioni, l'esplorazione del codice e il feedback personalizzato. Tuttavia, l'adozione di tali strumenti solleva importanti questioni pedagogiche circa l'affidabilità delle risposte, il rischio di delega cognitiva da parte dello studente e l'effettiva tenuta dei processi di valutazione @becker2023programming@denny2024computing@prather2023robots.
+L'introduzione dei modelli linguistici di grandi dimensioni (#emph[Large Language Models], LLM) nella didattica dell'informatica ha aperto nuove prospettive per la generazione di spiegazioni, l'esplorazione del codice e il feedback personalizzato. Tuttavia, l'adozione di tali strumenti solleva importanti questioni pedagogiche circa l'affidabilità delle risposte, il ruolo attivo dello studente, il rischio di delega cognitiva da parte dello studente e l'effettiva tenuta dei processi di valutazione @becker2023programming@denny2024computing@prather2023robots. Per una rassegna dal punto di vista dell'elaborazione del linguaggio naturale si veda anche #cite(<vajjala2026opportunitieschallengesllmseducation>, form: "prose"). Questi contributi discutono opportunità e criticità dell'IA generativa nell'istruzione informatica; non dimostrano, da soli, che un particolare assetto didattico migliori gli apprendimenti in ogni contesto.
 
-Nel contesto specifico dell'insegnamento delle basi di dati relazionali, la complessità dell'apprendimento non risiede soltanto nella sintassi delle query SQL, ma si estende all'intero ciclo di progettazione: dall'analisi dei requisiti alla modellazione concettuale ed evoluzione verso lo schema relazionale @codd1970relational@chen1976entity. Un supporto didattico efficace deve pertanto combinare il rigore delle verifiche formali con una guida maieutica capace di stimolare il ragionamento autonomo anziché sostituirsi ad esso.
+Nel contesto specifico dell'insegnamento delle basi di dati relazionali, la complessità dell'apprendimento non risiede soltanto nella sintassi delle query SQL, ma si estende all'intero ciclo di progettazione: dall'analisi dei requisiti alla modellazione concettuale ed evoluzione verso lo schema relazionale @codd1970relational@chen1976entity, con quest'ultimo ampiamente impiegato nella scuola secondaria di secondo grado. La correttezza di una soluzione va esaminata a più livelli: sintassi, proprietà formali dello schema, comportamento delle query e adeguatezza rispetto ai requisiti; un controllo su un singolo insieme di dati, da solo, non prova la correttezza generale della soluzione. Un supporto didattico efficace deve pertanto combinare il rigore delle verifiche formali con una guida maieutica capace di stimolare il ragionamento autonomo anziché sostituirsi ad esso.
 
 Per collocare teoricamente e metodologicamente la proposta progettuale di #strong[Socratic-DB] --- un'architettura ibrida che integra controlli deterministici, un tutor conversazionale guidato da LLM e la supervisione del docente ---, questo capitolo organizza la letteratura di riferimento secondo una progressione logica articolata nelle seguenti sezioni:
 
-+ #strong[Quadri teorici su apprendimento, IA e psicologia cognitiva] (#ref(<sec-llm-istruzione>, supplement: [Sezione])): si esaminano le opportunità e le criticità dell'IA nella programmazione (#ref(<sec-opportunita-criticita-llm>, supplement: [Sezione])), il fenomeno del #emph[cognitive offloading] e le dinamiche del carico cognitivo (#ref(<sec-cognitive-offloading>, supplement: [Sezione])), il tutoraggio dialogico fondato sulla Zona di Sviluppo Prossimale e sulla #emph[self-explanation] (#ref(<sec-tutoraggio-zsp>, supplement: [Sezione])), l'#emph[Assistance Dilemma] e il trattenimento dell'informazione (#ref(<sec-assistance-dilemma>, supplement: [Sezione])), e l'impatto sul carico cognitivo nell'interazione uomo-macchina (#ref(<sec-carico-cognitivo-hci>, supplement: [Sezione])).
++ #strong[Quadri teorici su apprendimento, IA e psicologia cognitiva] (#ref(<sec-llm-istruzione>, supplement: [Sezione])): si esaminano le opportunità e le criticità dell'IA nella programmazione (#ref(<sec-opportunita-criticita-llm>, supplement: [Sezione])), il fenomeno del #emph[cognitive offloading] e le dinamiche del carico cognitivo (#ref(<sec-cognitive-offloading>, supplement: [Sezione])), le evidenze empiriche recenti sugli effetti dell'IA generativa nell'apprendimento (#ref(<sec-evidenze-empiriche>, supplement: [Sezione])), il tutoraggio dialogico fondato sulla Zona di Sviluppo Prossimale e sulla #emph[self-explanation] (#ref(<sec-tutoraggio-zsp>, supplement: [Sezione])), l'#emph[Assistance Dilemma] e il trattenimento dell'informazione (#ref(<sec-assistance-dilemma>, supplement: [Sezione])\; #ref(<sec-eduardo>, supplement: [Sezione])), un artefatto industriale convergente --- la skill #NormalTok("socratic-tutor"); di Jane Street (#ref(<sec-jane-street-socratic-tutor>, supplement: [Sezione])) --- e l'impatto sul carico cognitivo nell'interazione uomo-macchina (#ref(<sec-carico-cognitivo-hci>, supplement: [Sezione])).
 + #strong[Sistemi di tutorato e didattica delle basi di dati] (#ref(<sec-its-database>, supplement: [Sezione])): si analizza lo stato dell'arte degli #emph[Intelligent Tutoring Systems] (ITS) e del #emph[Constraint-Based Modeling] (CBM) (#ref(<sec-its-cbm>, supplement: [Sezione])), la letteratura su errori, misconcezioni e modelli mentali in SQL (#ref(<sec-errori-misconcezioni-sql>, supplement: [Sezione])), e le esperienze di generazione di esercizi e analisi degli errori (#ref(<sec-generazione-esercizi-errori>, supplement: [Sezione])).
 + #strong[Architettura di Socratic-DB e contributo progettuale] (#ref(<sec-approccio-neuro-simbolico>, supplement: [Sezione]) e #ref(<sec-contributo-questioni-aperte>, supplement: [Sezione])): si definisce la struttura ibrida del sistema formalizzando la ripartizione dei compiti tra controlli deterministici, modello linguistico e docente, proponendo una matrice di mitigazione dei rischi tecnici e operativi e dettagliando le questioni aperte per la sperimentazione.
 + #strong[Metodologia per la valutazione empirica] (#ref(<sec-metodi-valutazione>, supplement: [Sezione])): si delineano i principi metodologici per condurre sperimentazioni didattiche in contesti scolastici reali, approfondendo l'integrazione di metodi quantitativi e qualitativi (#emph[mixed methods]) idonei anche per studi pilota condotti su piccoli campioni.
-+ #strong[Vincoli normativi e sintesi della letteratura] (#ref(<sec-quadro-normativo-scuola>, supplement: [Sezione]) e #ref(<sec-sintesi-lacune>, supplement: [Sezione])): si richiama la cornice del GDPR e dell'AI Act per l'uso dell'IA nella scuola e si sintetizzano le lacune individuate nella letteratura corrente che motivano la sperimentazione di Socratic-DB.
++ #strong[Vincoli normativi e sintesi della letteratura] (#ref(<sec-sintesi-lacune>, supplement: [Sezione]) e #ref(<sec-quadro-normativo-scuola>, supplement: [Sezione])): si sintetizzano le lacune individuate nella letteratura corrente che motivano la sperimentazione di Socratic-DB e si richiama la cornice del GDPR e dell'AI Act per l'uso dell'IA nella scuola.
 
 #horizontalrule
 
@@ -578,6 +578,33 @@ Nella letteratura recente sull'IA generativa si distingue tra offloading che #em
 
 Per Socratic-DB la conseguenza progettuale è esplicita: i livelli di aiuto L0--L4 e il divieto di soluzione completa mirano a favorire un uso dello strumento come #emph[scaffolding] e non come sostituto del ragionamento. La prova di trasferimento senza dispositivi misura se le competenze restano disponibili in assenza del tutor.
 
+=== Evidenze empiriche recenti: senza guardrail l'IA può danneggiare l'apprendimento
+<sec-evidenze-empiriche>
+Studi di campo e sperimentali degli ultimi anni rafforzano la preoccupazione e, al tempo stesso, indicano condizioni in cui un tutor progettato può essere efficace.
+
+#strong[Effetti negativi dell'accesso non vincolato.] #cite(<bastani2025guardrails>, form: "prose") mostrano, in un esperimento randomizzato su quasi mille studenti di matematica della scuola secondaria, che l'accesso a un assistente basato su GPT-4 #emph[senza guardrail] migliora le prestazioni durante la pratica assistita, ma #strong[peggiora] quelle all'esame senza IA (riduzione stimata intorno al 17% rispetto a chi non ha mai avuto accesso); con un tutor vincolato a dare suggerimenti e non soluzioni, il danno si attenua sensibilmente. #cite(<stromberg2026penalty>, form: "prose"), su un ampio panel di oltre 25.000 studenti cinesi di scuola secondaria, documentano una #emph[learning penalty] legata all'adozione autonoma di strumenti generativi: i voti nei compiti migliorano e il tempo dedicato diminuisce, ma i voti agli esami chiusi calano (circa il 20% a sei mesi), con perdite che si consolidano nel tempo e sono più marcate tra chi usa l'IA in modo coerente con l'#emph[outsourcing] dei compiti.
+
+#strong[Programmazione: conta come si usa lo strumento.] Tre studi su corsi di programmazione indicano che l'effetto dipende dall'uso e dall'utente più che dalla sola disponibilità dello strumento. #cite(<lehmann2025classroom>, form: "prose") (preprint) riportano due esperimenti di laboratorio preregistrati e uno studio sul campo: nessun effetto sul risultato complessivo, ma effetti opposti a seconda del comportamento. Chi #emph[sostituisce] le proprie attività con l'LLM (per esempio facendo generare le soluzioni degli esercizi) copre più argomenti ma ne comprende meno ciascuno; chi lo usa per #emph[complementare] lo studio (per esempio chiedendo spiegazioni) non amplia gli argomenti ma comprende meglio. Gli autori osservano inoltre che gli LLM ampliano il divario tra studenti con conoscenze pregresse basse e alte e che la possibilità di copia-incolla favorisce l'uso sostitutivo. #cite(<prather2024widening>, form: "prose"), in 21 sessioni di laboratorio con principianti (osservazione, interviste, eye tracking), rilevano una divisione tra studenti che «accelerano» con lo strumento e studenti in difficoltà: per questi ultimi le difficoltà metacognitive già note persistono, possono essere aggravate dall'IA generativa e si accompagnano a una #emph[illusione di competenza]. #cite(<nie2025gpt>, form: "prose") (preprint), in un RCT su 5.831 studenti di un corso di programmazione online, trovano che offrire un'interfaccia GPT-4 riduce in media la partecipazione a un esame diagnostico facoltativo (circa 4,3 punti percentuali in meno), con effetti eterogenei tra Paesi, e stimano un beneficio di circa 6,8 punti percentuali sul punteggio d'esame per chi ha scelto di usarla; la stima riguarda chi ha adottato lo strumento (adozione contenuta) ed è quindi soggetta ad autoselezione.
+
+#strong[Metacognizione, persistenza e giudizio.] #cite(<fan2025metacognitive>, form: "prose") evidenziano il rischio di #emph[metacognitive laziness]: il supporto generativo può migliorare il prodotto immediato senza guadagni equivalenti in motivazione intrinseca, acquisizione di conoscenza e trasferimento, e può alterare i processi di autoregolazione. #cite(<liu2026persistence>, form: "prose") trovano che l'assistenza IA riduce la #emph[persistenza] e peggiora le prestazioni quando lo strumento non è più disponibile: l'attesa di risposte immediate condiziona lo studente a non affrontare la difficoltà da solo. #cite(<marcoccia2026idontknow>, form: "prose") mostrano che il solo accesso a consigli IA riduce drasticamente la disponibilità a dire «non lo so», anche quando i consigli sono sbagliati e l'accuratezza è incentivata: aumenta la sicurezza soggettiva mentre cala la correttezza.
+
+#strong[Offloading e qualità del ragionamento.] Una rassegna sistematica sul sovra-affidamento ai sistemi di dialogo basati su IA @zhai2024overreliance collega l'uso eccessivo a effetti negativi su decisione, pensiero critico e ragionamento analitico degli studenti. #cite(<stadler2024cognitive>, form: "prose") confrontano, in un compito di indagine scientifica, l'uso di un LLM con la ricerca sul web: l'LLM riduce lo sforzo mentale ma si accompagna a ragionamenti di qualità inferiore. #cite(<lee2025critical>, form: "prose"), in un'indagine su lavoratori della conoscenza (quindi fuori dal contesto scolastico), associano la maggiore fiducia nello strumento a un minore impegno di pensiero critico. Le popolazioni e i compiti sono eterogenei, ma i risultati sono coerenti con l'idea che la riduzione dello sforzo non sia di per sé un beneficio didattico.
+
+#strong[Quando un tutor IA progettato può funzionare.] #cite(<kestin2025aitutoring>, form: "prose") riportano un RCT in cui un tutor IA progettato secondo le stesse buone pratiche pedagogiche della lezione attiva in aula produce guadagni di apprendimento superiori e in meno tempo rispetto all'#emph[active learning] in classe, con maggiore #emph[engagement] dichiarato. Il risultato non contraddice #cite(<bastani2025guardrails>, form: "prose") o #cite(<stromberg2026penalty>, form: "prose"): suggerisce che #strong[il disegno pedagogico del tutor] (vincoli, livelli di aiuto, non-fuga della soluzione) è la variabile critica, non la mera presenza di un LLM.
+
+#strong[Tutor LLM progettati e allineati pedagogicamente.] Una linea di ricerca interviene sul comportamento del modello. #cite(<dinucujianu2025problem>, form: "prose") propongono un allineamento pedagogico tramite #emph[reinforcement learning] con studenti simulati, formulando il tutoraggio come compromesso tra aumento del successo dello studente e riduzione della #emph[solution leakage]\; è un risultato sul training, non sull'apprendimento di studenti reali, ma mostra che la fuga della soluzione è una grandezza misurabile. #cite(<kargupta2024instruct>, form: "prose") propongono per il debugging del codice una pianificazione multi-turno con domande gerarchiche in stile socratico («istruire, non assistere»). #cite(<daheim2024stepwise>, form: "prose") affrontano la separazione tra verifica e intervento: il tutor verifica i passaggi di ragionamento dello studente e formula poi la correzione, in linea con la scelta di Socratic-DB di tenere la diagnosi distinta dal dialogo. #cite(<laban2026lost>, form: "prose") mostrano, con un titolo che è già un avvertimento, che i modelli tendono a «perdersi» nelle conversazioni multi-turno rispetto a quelle a turno singolo, un limite rilevante per i tutor dialogici lunghi. Questi lavori sono prevalentemente benchmark o esperimenti con studenti simulati e non sostituiscono la verifica con studenti reali.
+
+#strong[Implicazioni per Socratic-DB e cautele di lettura.]
+
+- #strong[Vincolare l'aiuto.] Il disegno pedagogico del tutor (guardrail, livelli di aiuto, non-fuga della soluzione) è la variabile critica.
+- #strong[Favorire l'uso complementare.] Chiedere motivazioni e previsioni, trattenere la soluzione e non offrire scorciatoie di copia-incolla della soluzione spostano l'uso verso la spiegazione anziché la sostituzione.
+- #strong[Attenzione all'eterogeneità.] Studenti con minore metacognizione o minori conoscenze pregresse potrebbero essere penalizzati: i livelli di aiuto e il report di processo servono a individuarli, ma l'efficacia va verificata.
+- #strong[Misurare senza tutor.] Le prestazioni durante l'uso non sono evidenza di apprendimento: serve la prova di trasferimento senza dispositivi.
+- #strong[Contrastare l'illusione di competenza.] Chiedere di prevedere il risultato e confrontarlo con l'esecuzione (#ref(<sec-errori-misconcezioni-sql>, supplement: [Sezione])) rende visibile lo scarto tra ciò che lo studente crede e ciò che accade.
+- #strong[Qualità delle evidenze.] Gli studi sono eterogenei per disegno, età, dominio e orizzonte temporale; diversi sono preprint o documenti di lavoro @stromberg2026penalty@lehmann2025classroom@nie2025gpt@liu2026persistence@marcoccia2026idontknow\; riguardano soprattutto matematica e programmazione, non la progettazione di basi di dati; gli effetti sono per lo più a breve termine. Le cifre riportate vanno lette come indicative.
+
+#strong[Quadro culturale italiano.] #cite(<nardelli2026primumnonnocere>, form: "prose"), nel dibattito su IA e scuola, richiama il principio #emph[primum non nocere]: l'introduzione prematura o non mediata di strumenti generativi può menomare lo sviluppo cognitivo se toglie agli studenti l'occasione di esercitare le competenze che si intende formare. È una formulazione coerente con l'impostazione di Socratic-DB: l'IA a scuola è ammissibile solo se non sostituisce il lavoro cognitivo essenziale e se resta subordinata a valutazione umana e a prove senza dispositivo.
+
 === Tutoraggio dialogico, Zona di Sviluppo Prossimale e self-explanation
 <sec-tutoraggio-zsp>
 Bloom discute la differenza tra tutoraggio individuale e istruzione di gruppo e il problema di trasferire i benefici del primo a contesti più ampi @bloom1984two. Vygotskij fornisce il riferimento teorico per l'interazione e la mediazione nell'apprendimento e per la Zona di Sviluppo Prossimale @vygotsky1978mind. Il concetto di #emph[scaffolding] @wood1976role descrive il supporto temporaneo e calibrato che consente di operare entro tale zona. Questi riferimenti offrono un quadro pedagogico generale; non dimostrano che un LLM che pone domande socratiche produca gli stessi effetti di un tutor umano.
@@ -593,6 +620,66 @@ Socratic-DB traduce questi riferimenti in ipotesi di progetto: esplicitare il ra
 Koedinger e Aleven formulano l'#emph[assistance dilemma]: quanto e quando fornire assistenza in un ambiente di apprendimento interattivo, e quando invece #emph[trattenere] informazione perché lo studente elabori da sé la risposta @koedinger2007assistance. Troppo poco aiuto può generare frustrazione e stallo; troppo aiuto può impedire l'apprendimento perché il tutor svolge il lavoro cognitivo al posto dello studente. Il dilemma non è risolto una volta per tutte: dipende dal dominio, dal livello dello studente e dal momento dell'attività.
 
 Per un tutor basato su LLM il rischio è asimmetrico. I modelli generativi tendono, per addestramento e per ottimizzazione alla «utilità» immediata, a #emph[dare] la risposta completa piuttosto che a trattenerla. In questo senso l'aiuto in sé può essere deleterio nella formazione: se la soluzione arriva senza elaborazione, si indeboliscono proprio le competenze che si intendeva sviluppare. La progettazione di Socratic-DB assume quindi un vincolo esplicito: il tutor deve #emph[impedire la delega cognitiva], non massimizzare la velocità di completamento del compito. I livelli L0--L4 e il divieto di soluzione completa operano come politiche di #emph[withholding] calibrato. Inoltre, quando lo studente è bloccato, il tutor non dovrebbe sostituirsi al materiale didattico formale: può rinviare a definizioni, esempi del libro di testo o della lezione, e chiedere di applicarli al caso in esame, piuttosto che produrre al posto dello studente lo schema o la query. In questo modo l'assistenza resta orientata allo studio strutturato e non alla sostituzione del pensiero.
+
+=== Eduardo e l'addestramento di tutor LLM sull'assistance dilemma
+<sec-eduardo>
+Il dilemma dell'assistenza è tornato centrale nella ricerca sui tutor basati su LLM. Macina, Kapur e Sachan propongono #strong[Eduardo], una ricetta di #emph[reinforcement learning] multi-turno per addestrare modelli a #emph[insegnare] anziché a #emph[dire la soluzione] @macina2026eduardo. Il nome designa il metodo di training e i modelli risultanti (aperti, da 4B a 27B parametri); non è un framework acronimico di decision-making scolastico.
+
+Elementi rilevanti per Socratic-DB:
+
++ #strong[Near-transfer mascherato come reward.] Dopo il dialogo, lo «studente» simulato affronta una variante del problema #emph[senza] vedere le battute del tutor (mascherate). Il reward cresce solo se lo studente riesce da solo. È l'analogo formale della nostra #strong[prova di trasferimento su carta senza dispositivi]: misura ciò che resta quando l'assistenza non è più disponibile.
++ #strong[Gate binari anti-telling.] Correttezza fattuale delle risposte del tutor e divieto di #emph[solution handover] (non consegnare la soluzione). Corrispondono, in termini di policy, al divieto di soluzione completa e alle soglie di «fuga della soluzione» del protocollo.
++ #strong[Risultato empirico sul training.] Un reward basato solo sul #emph[learning gain] #emph[non] separa insegnare da dire: senza i gate e senza il post-test mascherato, il modello impara a svelare la risposta. Ciò rafforza l'ipotesi di progetto di Socratic-DB: livelli L0--L4 e withholding non emergono spontaneamente da un LLM generico; vanno imposti (prompt, filtri, valutazione umana) o, in scenari di ricerca avanzata, appresi con ricompense disegnate come in Eduardo.
++ #strong[Limiti di trasferibilità.] Eduardo è addestrato e valutato su matematica (dialoghi multi-turno, studenti simulati, benchmark MathDial / MathTutorBench). Non copre la progettazione di basi di dati, non include controlli deterministici su schema/SQL e non sostituisce la supervisione del docente in contesto scolastico regolamentato (GDPR, AI Act, valutazione sommativa umana).
+
+#strong[Confronto sintetico.]
+
+#table(
+  columns: (33.33%, 33.33%, 33.33%),
+  align: (auto,auto,auto,),
+  table.header([Dimensione], [Eduardo (Macina et al., 2026)], [Socratic-DB (questa proposta)],),
+  table.hline(),
+  [Obiettivo], [Addestrare LLM a insegnare (anti-telling) via RL], [Protocollo didattico scolastico anti-delega cognitiva],
+  [Dominio], [Matematica, studenti simulati], [Basi di dati (SIA), studenti reali, secondaria],
+  [Meccanismo anti-offloading], [Near-transfer mascherato + gate no-handover], [Livelli L0--L4, divieto soluzione, prova su carta],
+  [Controlli di dominio], [Non centrali (focus pedagogico)], [Previsti nei piloti successivi (vincoli, SQL)],
+  [Valutazione], [Benchmark automatici / reward model], [Docente + correzione in cieco + trasferimento],
+  [Stack attuale], [Modelli RL open-weight], [Pilota 1: Gem + disciplina docente (non ancora ITS)],
+)
+Eduardo conferma sul piano sperimentale (in un altro dominio) due scelte già assunte qui: (a) misurare l'apprendimento #emph[senza] il tutor in contesto; (b) trattare la consegna della soluzione come fallimento del tutor, non come successo. Non autorizza a presentare Socratic-DB come sistema addestrato con RL, né a importare metriche MathDial come se fossero già valide per la modellazione ER.
+
+=== Un artefatto industriale convergente: la skill #NormalTok("socratic-tutor"); di Jane Street
+<sec-jane-street-socratic-tutor>
+Accanto alla letteratura scientifica è utile registrare, con uno statuto epistemico diverso, un artefatto di pratica ingegneristica pubblicato in forma aperta: la skill #NormalTok("socratic-tutor"); nel repository #NormalTok("agent_skills"); di Jane Street @janestreet2026socratictutor. Si tratta di un file #NormalTok("SKILL.md"); --- lo stesso formato di istruzioni riusabili per agenti adottato da Socratic-DB in #NormalTok("skills/socratic-db/SKILL.md"); --- che Jane Street dichiara di aver esportato dal proprio repository interno, dove queste skill sono usate quotidianamente, e di non aver derivato consapevolmente da altre implementazioni. La skill è distribuita con licenza MIT.
+
+#strong[Che cosa fa.] La skill trasforma un LLM in un tutor personale rigoroso su un argomento scelto dall'utente, ma solo quando l'utente chiede esplicitamente di essere istruito, interrogato o portato alla padronanza («teach me», «quiz me», «drill me»): per una domanda occasionale («spiegami X») prescrive di rispondere normalmente, senza avviare il ciclo di tutoraggio, e in caso di ambiguità di chiedere quale dei due modi si desidera. Il percorso prevede: scomposizione dell'argomento in 4--10 sotto-competenze; una diagnosi iniziale di 3--5 domande, dal facile al difficile, senza insegnare nulla prima che sia conclusa; una mappa delle competenze con livelli da 0 («mai sentito») a 5 («sa insegnarlo / gestisce i casi limite»), mostrata a ogni variazione; un ciclo di insegnamento con #strong[una sola domanda alla volta], dopo la quale il tutor si ferma e attende la risposta, senza aggiungere suggerimenti o contenuto didattico; una valutazione finale mista, con almeno una domanda per sotto-competenza e un problema integrativo, prima di dichiarare raggiunta la padronanza.
+
+Le domande privilegiate fanno #strong[prevedere] un esito, #strong[spiegare il perché], #strong[trovare l'errore] in un'affermazione plausibile ma falsa, #strong[applicare] un'idea a un caso nuovo o #strong[collegare] due idee. Se l'utente sbaglia, il tutor non dà la risposta: pone una domanda più ristretta che esponga la contraddizione nel ragionamento, e spiega direttamente solo dopo 2--3 tentativi falliti, ri-verificando subito la stessa idea da un'altra angolazione. Se l'utente ha ragione, il tutor occasionalmente fa l'avvocato del diavolo, perché una risposta corretta va saputa difendere sotto pressione. Brevi spiegazioni sono ammesse solo per materiale genuinamente nuovo e non derivabile. Dove sono disponibili strumenti, la skill prescrive esercizi pratici («scrivi una query che…», «prevedi che cosa stampa questo codice») e di verificare l'#strong[output effettivo] dell'utente, non la sua descrizione dell'output.
+
+Le regole di valutazione sono dichiaratamente severe: i livelli si guadagnano, non si concedono; un livello sale solo su prestazioni dimostrate in almeno due verifiche indipendenti, di cui almeno una di richiamo non sollecitato (non subito dopo che la risposta è stata detta); una risposta vaga o parzialmente corretta non conta come corretta e va approfondita finché non è chiaro se l'utente ha capito davvero, senza attribuirgli intuizioni che non ha espresso; il ripasso spaziato è intercalato senza preavviso e un ripasso fallito abbassa il livello; il livello massimo richiede di gestire un caso limite o una domanda avversaria e di spiegare il concetto abbastanza bene da poterlo insegnare. La skill vieta esplicitamente l'adulazione. L'utente può in ogni momento chiedere di vedere i progressi, regolare la difficoltà, salvare lo stato in un blocco compatto da incollare in una nuova sessione per riprendere da dove si era rimasti --- e può anche dire «just tell me» («dimmelo e basta») per sospendere la modalità socratica sulla domanda corrente.
+
+#strong[Perché è rilevante per Socratic-DB.] Il valore di questo artefatto non è probatorio ma di #strong[convergenza indipendente del disegno]: un'organizzazione che usa agenti LLM nel lavoro quotidiano, in un contesto adulto e professionale e senza alcun legame con la scuola o con le basi di dati, ha codificato in forma esplicita e riusabile le stesse scelte centrali di Socratic-DB --- insegnare ponendo domande anziché spiegando, trattenere la risposta, esporre la contraddizione invece di correggere, verificare l'output reale invece della sua descrizione, esigere prestazioni dimostrate prima di riconoscere una competenza, ri-verificare a distanza ciò che sembrava acquisito. Questa convergenza rafforza la plausibilità ingegneristica del disegno (il comportamento maieutico può essere specificato come istruzioni riusabili e versionabili, non affidato all'improvvisazione del prompt) e fornisce un repertorio di micro-regole operative da cui attingere in modo selettivo. Non fornisce invece alcuna evidenza di efficacia didattica: non è uno studio, non riporta dati di apprendimento, non è sottoposto a revisione tra pari e la dichiarazione d'uso interno non è verificabile dall'esterno. Va quindi citato nello stato dell'arte come #strong[pratica industriale documentata], non alla pari degli studi empirici discussi sopra.
+
+#strong[Convergenze, divergenze e adattamenti.] Il confronto puntuale mostra anche dove Socratic-DB non può importare la skill così com'è, perché il contesto è diverso: studenti minorenni in un percorso curricolare, un dominio formale con controlli deterministici possibili, una valutazione sommativa che resta del docente e vincoli GDPR/AI Act.
+
+#table(
+  columns: (33.33%, 33.33%, 33.33%),
+  align: (auto,auto,auto,),
+  table.header([Dimensione], [#NormalTok("socratic-tutor"); (Jane Street)], [Socratic-DB (questa proposta)],),
+  table.hline(),
+  [Destinatari e innesco], [Utente adulto autodiretto; si attiva solo su richiesta esplicita di tutoraggio], [Studenti di secondaria in un percorso curricolare; patto formativo concordato con il docente],
+  [Ambito], [Qualsiasi argomento, scomposto in sotto-competenze], [Progettazione di basi di dati relazionali in fasi e consegne definite (requisiti → glossario → E/R → relazionale → SQL)],
+  [Diagnosi iniziale], [3--5 domande prima di insegnare; mappa 0--5 per sotto-competenza], [Pre-test del docente; diagnosi dialogica leggera a inizio fase, senza punteggio],
+  [Rappresentazione del progresso], [Livelli numerici 0--5 mostrati all'utente], [Checklist descrittiva per competenza (da lavorare / in sviluppo / acquisito sotto guida), senza voti né punteggi],
+  [Trattenimento della risposta], [Domanda più ristretta; spiegazione diretta dopo 2--3 tentativi, poi ri-verifica], [Livelli di aiuto L0--L4; la soluzione completa non è mai fornita, neppure dopo tentativi ripetuti],
+  [Deroga su richiesta], [«Just tell me» sospende il modo socratico sulla domanda corrente], [#strong[Non adottata]: alla richiesta della soluzione il tutor offre un principio (L3) o un esempio isomorfo (L4), perché la deroga riaprirebbe la delega cognitiva che il progetto vuole contrastare],
+  [Verifica finale], [Valutazione mista condotta dal tutor stesso], [Prova di trasferimento su carta, senza dispositivi, valutata dal docente; il tutor non valuta],
+  [Ripasso spaziato], [Ri-verifiche senza preavviso; il livello scende se falliscono], [Domande di richiamo intercalate sulle fasi precedenti; lo stato in checklist torna «da rivedere», senza penalità],
+  [Continuità tra sessioni], [Blocco di stato salvabile e incollabile in una nuova sessione], [Blocco di ripresa pseudonimizzato (fase, checklist, misconcezioni, livello di aiuto massimo), senza dati personali],
+  [Controlli di dominio], [Assenti: giudizio interamente linguistico], [Controlli deterministici progressivi (vincoli, forme normali, esecuzione SQL) separati dal dialogo],
+  [Tono], [Rigoroso, anti-adulazione, avvocato del diavolo], [Accogliente e rigoroso per studenti di 16--19 anni; difesa della scelta corretta sollecitata con controesempi, non con pressione],
+)
+Da questo confronto Socratic-DB recepisce, adattandole, le micro-regole compatibili con il proprio quadro: una sola domanda alla volta con arresto dopo la domanda; tipologie di domanda (previsione, perché, errore da trovare, applicazione a caso nuovo, collegamento); ri-verifica immediata da un'altra angolazione dopo una spiegazione L3 o un esempio L4; approfondimento delle risposte vaghe senza attribuire allo studente intuizioni non espresse; riconoscimento di una competenza solo su prestazioni dimostrate e non immediatamente successive all'aiuto; ripasso intercalato delle fasi precedenti; comandi espliciti per lo studente (mostra i progressi in forma di checklist, più facile/più difficile entro la fase, salva lo stato pseudonimizzato). Non recepisce invece la mappa numerica 0--5 come rappresentazione rivolta allo studente (in tensione con la configurazione non valutativa del sistema), la deroga «dimmelo e basta», la valutazione finale condotta dal tutor e il tono deliberatamente severo. Queste scelte di recepimento e di rifiuto sono rese operative nel protocollo didattico (#ref(<sec-protocollo-didattico>, supplement: [Capitolo])) e nelle istruzioni Gem/Skill (Appendice C), e la loro tenuta effettiva nel dialogo con studenti reali è tra gli oggetti di misura del pilota (#ref(<sec-protocollo-sperimentazione>, supplement: [Capitolo])): la convergenza con una pratica industriale non sostituisce quella verifica.
 
 === Carico cognitivo e interazione uomo--macchina
 <sec-carico-cognitivo-hci>
@@ -610,7 +697,7 @@ Gli #emph[Intelligent Tutoring Systems] (ITS) costituiscono un precedente import
 
 Socratic-DB condivide con gli approcci basati su vincoli l'idea di non affidare ogni giudizio tecnico alla sola generazione linguistica. La differenza proposta è l'ambito del percorso: oltre alla formulazione di query, si considerano analisi dei requisiti, modellazione concettuale, schema relazionale, implementazione e interrogazione. I controlli coprono solo proprietà formalizzate; la loro copertura effettiva va misurata. L'esecuzione su un database di prova fornisce evidenza circoscritta: una query corretta su un dataset può fallire su altri dati o non rispettare tutti i requisiti.
 
-Una rassegna di riferimento sul tutoraggio è quella di VanLehn @vanlehn2011relative, che confronta tutoraggio umano, #emph[Intelligent Tutoring Systems] e altre forme di tutoraggio rispetto all'istruzione senza tutor. La rassegna stima un effetto medio del tutoraggio umano intorno a #emph[d] ≈ 0,79 e un effetto degli ITS step-based intorno a #emph[d] ≈ 0,76: valori inferiori al classico «effetto due sigma» attribuito al tutor umano individuale, ma comunque rilevanti. Il risultato fornisce un meta-contesto: un sistema di tutorato ben progettato può avvicinarsi all'efficacia del tutoraggio umano, senza però garantire, da solo, un miglioramento automatico in ogni dominio o con ogni interfaccia conversazionale generativa.
+Una rassegna di riferimento sul tutoraggio è quella di VanLehn @vanlehn2011relative, che confronta tutoraggio umano, #emph[Intelligent Tutoring Systems] e altre forme di tutoraggio rispetto all'istruzione senza tutor. La rassegna stima un effetto medio del tutoraggio umano intorno a #emph[d] ≈ 0,79 e un effetto degli ITS step-based intorno a #emph[d] ≈ 0,76: valori inferiori al classico «effetto due sigma» attribuito al tutor umano individuale @bloom1984two, ma comunque rilevanti. Il risultato fornisce un meta-contesto: un sistema di tutorato ben progettato può avvicinarsi all'efficacia del tutoraggio umano, senza però garantire, da solo, un miglioramento automatico in ogni dominio o con ogni interfaccia conversazionale generativa.
 
 === Errori, misconcezioni e modelli mentali in SQL
 <sec-errori-misconcezioni-sql>
@@ -622,11 +709,11 @@ Miedema et al.~discutono inoltre il concetto di #emph[notional machine] per spie
 
 === Generazione di esercizi e uso didattico dell'analisi degli errori
 <sec-generazione-esercizi-errori>
-I lavori sulla generazione personalizzata di esercizi SQL con LLM e validazione basata su vincoli @ponzini2026sql@catania2026exercises affrontano un problema vicino ma distinto dal tutoraggio dialogico: produrre esercizi e controllarne proprietà non equivale a guidare lo studente nella modellazione o nella giustificazione delle scelte. Un esempio di attività didattica correlata è il laboratorio di Guerrini e Ponzini sugli errori frequenti in SQL @guerrini2026sqlerrors. Si tratta di antecedenti utili; non costituiscono prova sperimentale dell'efficacia di un tutor LLM sul percorso completo di progettazione.
+I lavori sulla generazione personalizzata di esercizi SQL con LLM e validazione basata su vincoli @ponzini2026sql@catania2026exercises affrontano un problema vicino ma distinto dal tutoraggio dialogico: produrre esercizi e controllarne proprietà non equivale a guidare lo studente nella modellazione o nella giustificazione delle scelte. È disponibile pubblicamente anche il codice sorgente di una piattaforma di esercizi SQL @ponzinisqlexercise. Un esempio di attività didattica correlata è il laboratorio di Guerrini e Ponzini sugli errori frequenti in SQL @guerrini2026sqlerrors, presentato al convegno ITADINFO 2026 @itadinfo2026. Si tratta di antecedenti utili; non costituiscono prova sperimentale dell'efficacia di un tutor LLM sul percorso completo di progettazione.
 
 #horizontalrule
 
-== Architettura ibrida e posizionamento di Socratic-DB
+== Architettura ibrida: controlli formali, esecuzione e dialogo
 <sec-approccio-neuro-simbolico>
 Socratic-DB propone un'architettura ibrida in cui il modello linguistico non è l'unica fonte di giudizio tecnico. I controlli deterministici operano su proprietà formalizzate; l'esecuzione SQL osserva il comportamento su dati specifici; l'LLM sostiene il dialogo; il docente mantiene le decisioni non automatizzabili. «Ibrida» descrive la ripartizione progettuale dei compiti, non una garanzia generale di correttezza.
 
@@ -649,7 +736,9 @@ Socratic-DB propone un'architettura ibrida in cui il modello linguistico non è 
 )
 La tabella descrive rischi e decisioni proposte, non risultati sperimentali già ottenuti. I dettagli di implementazione sono nelle appendici tecniche.
 
-=== Contributo della proposta e questioni aperte
+#horizontalrule
+
+== Contributo della proposta e questioni aperte
 <sec-contributo-questioni-aperte>
 Il contributo progettuale che Socratic-DB intende esplorare è l'integrazione, in un unico percorso didattico, di:
 
@@ -669,7 +758,7 @@ L'integrazione di questi componenti è una scelta progettuale, non una prova pre
 - #strong[Apprendimento e trasferimento:] miglioramento nella progettazione autonoma e prova su traccia nuova senza tutor.
 - #strong[Fattibilità:] tempi, carico di revisione per il docente, usabilità nel contesto scolastico previsto.
 
-Queste domande richiedono evidenze diverse (casi di test, revisione umana delle risposte, pre/post-test e prova di trasferimento, osservazioni di fattibilità). Un miglioramento osservato in un singolo pilota, in assenza di un confronto adeguato, non basta a dimostrare un nesso causale con il tutor. Il protocollo dettagliato di verifica è descritto nel #ref(<sec-protocollo-sperimentazione>, supplement: [Capitolo]).
+Queste domande richiedono evidenze diverse (casi di test, revisione umana delle risposte, pre/post-test e prova di trasferimento, osservazioni di fattibilità). Un miglioramento osservato in un singolo pilota, in assenza di un confronto adeguato, non basta a dimostrare un nesso causale con il tutor. Il protocollo è descritto nel #ref(<sec-protocollo-sperimentazione>, supplement: [Capitolo]).
 
 #horizontalrule
 
@@ -679,7 +768,9 @@ Anche quando i primi piloti coinvolgono pochi studenti, la sperimentazione può 
 
 Nella ricerca educativa, Creswell offre un quadro consolidato per pianificare, condurre e valutare studi quantitativi, qualitativi e a metodi misti @creswell2012educational. Shadish, Cook e Campbell forniscono il riferimento classico sui disegni sperimentali e quasi-sperimentali e sulla validità delle inferenze causali in contesti non di laboratorio @shadish2002experimental. In assenza di randomizzazione completa --- frequente nella scuola per vincoli etici e organizzativi --- restano disponibili disegni intra-soggetto (pre-test / post-test / trasferimento), confronti descrittivi con classi parallele e analisi di processo, a patto di dichiarare cosa si può e non si può inferire.
 
-Per i #strong[studi pilota di fattibilità], la letteratura sui #emph[mixed methods] raccomanda di integrare deliberatamente dati quantitativi e qualitativi per esaminare accettabilità, fattibilità operativa e prime indicazioni di effetto, preparando eventuali sperimentazioni di scala maggiore @aschbrenner2022mixed. L'integrazione non è la somma di due report separati: richiede allineamento delle fonti, analisi congiunte e meta-inferenze su cosa il pilota autorizza a concludere.
+Per gli #strong[studi pilota di fattibilità], la letteratura sui #emph[mixed methods] raccomanda di integrare deliberatamente dati quantitativi e qualitativi per esaminare accettabilità, fattibilità operativa e prime indicazioni di effetto, preparando eventuali sperimentazioni di scala maggiore @aschbrenner2022mixed. L'integrazione non è la somma di due report separati: richiede allineamento delle fonti, analisi congiunte e meta-inferenze su cosa il pilota autorizza a concludere.
+
+In un dominio affine --- l'apprendimento di un linguaggio di programmazione --- Crichton e Krishnamurthi mostrano che quiz concettuali integrati in un testo consentono di profilare dove gli apprendenti falliscono e di guidare interventi mirati sul materiale didattico; le domande più discriminative tendono a indagare il #emph[perché] di un comportamento del programma, non solo l'esito (compila / non compila) @crichton2024profiling. Il risultato rafforza, sul piano metodologico, la scelta di non basare la valutazione solo sulla correttezza del prodotto (schema o query), ma di includere motivazioni e prova di trasferimento senza assistenza. Il contesto sperimentale (Rust, libro interattivo web, senza tutor LLM) resta distinto da quello di Socratic-DB; il collegamento è sulla #emph[misura] dell'apprendimento, non sull'architettura del tutor.
 
 Per Socratic-DB ciò si traduce in scelte già previste nel protocollo:
 
@@ -691,21 +782,25 @@ La popolazione ridotta del primo pilota (ad esempio cinque studenti) non autoriz
 
 #horizontalrule
 
-== Quadro normativo (rinvio)
-<sec-quadro-normativo-scuola>
-L'uso di strumenti di IA in contesti scolastici richiede la valutazione del trattamento dei dati personali e delle finalità del sistema, in coerenza con il GDPR @gdpr2016 e con il regolamento europeo sull'IA @eu_ai_act_2024. In Socratic-DB la scelta progettuale è che il sistema non assegni voti né sostituisca il docente nelle decisioni valutative. L'approfondimento operativo (base giuridica, consenso, DPO, misure di sicurezza) è trattato nel capitolo sulla normativa e sicurezza.
-
-#horizontalrule
-
 == Sintesi delle aree ancora aperte nella letteratura
 <sec-sintesi-lacune>
 Rispetto al profilo di Socratic-DB, la letteratura consultata risulta:
 
-- #strong[solida] su ITS e CBM per SQL, su errori e misconcezioni SQL, su opportunità/rischi degli LLM nella programmazione introduttiva;
-- #strong[ancora limitata] su tutor socratici basati su LLM per la #emph[progettazione completa] di basi di dati (dall'analisi dei requisiti allo schema e alle query);
+- #strong[solida] su ITS e CBM per SQL, su errori e misconcezioni SQL, su opportunità e rischi degli LLM nella programmazione introduttiva;
+- #strong[in rapida crescita] sulle conseguenze dell'IA generativa senza vincoli (#emph[learning penalty], #emph[metacognitive laziness], riduzione della persistenza e della disponibilità a sospendere il giudizio) e, in parallelo, su tutor AI progettati secondo principi pedagogici espliciti;
+- #strong[in evoluzione] sull'#emph[assistance dilemma] per tutor LLM (Eduardo: #emph[near-transfer] mascherato e gate anti-handover in matematica) @macina2026eduardo, ancora da verificare su progettazione di basi di dati e su studenti reali in secondaria;
+- #strong[ancora limitata] su tutor socratici basati su LLM per la #emph[progettazione completa] di basi di dati (dall'analisi dei requisiti allo schema e alle query) nella scuola secondaria; sul piano della pratica ingegneristica, invece, il comportamento maieutico risulta già codificato in skill riusabili anche fuori dalla scuola (Jane Street, #ref(<sec-jane-street-socratic-tutor>, supplement: [Sezione])), il che documenta la fattibilità formale del disegno ma non la sua efficacia con studenti;
 - #strong[poco collegata], nel dominio delle basi di dati, alla letteratura di psicologia cognitiva su #emph[cognitive offloading], #emph[self-explanation] e carico cognitivo, e agli studi HCI su trasparenza dell'aiuto e metacognizione.
 
-Queste lacune motivano la sperimentazione empirica descritta nel protocollo e orientano le scelte di misura (processo, fuga della soluzione, trasferimento senza dispositivi).
+Le evidenze recenti @bastani2025guardrails@stromberg2026penalty@fan2025metacognitive@liu2026persistence@marcoccia2026idontknow@lehmann2025classroom@prather2024widening rafforzano la scelta di guardrail, livelli di aiuto e prova di trasferimento senza dispositivi; #cite(<kestin2025aitutoring>, form: "prose") indica che un tutor #emph[ben progettato] può superare anche forme di #emph[active learning] in aula. Restano da verificare, nel dominio specifico delle basi di dati e nel contesto italiano della secondaria, tenuta maieutica, trasferimento e sostenibilità per il docente. Queste lacune motivano la sperimentazione empirica descritta nel protocollo e orientano le scelte di misura (processo, fuga della soluzione, trasferimento senza dispositivi), in continuità concettuale con l'idea di valutare ciò che lo studente sa fare #emph[senza] il tutor.
+
+#horizontalrule
+
+== Quadro normativo (rinvio)
+<sec-quadro-normativo-scuola>
+L'uso di strumenti di IA in contesti scolastici richiede la valutazione del trattamento dei dati personali e delle finalità del sistema, in coerenza con il GDPR @gdpr2016 e con il regolamento europeo sull'IA @eu_ai_act_2024. In Socratic-DB la scelta progettuale è che il sistema non assegni voti né sostituisca il docente nelle decisioni valutative. L'approfondimento operativo (base giuridica, consenso, DPO, misure di sicurezza, classificazione del sistema rispetto all'AI Act) è trattato nel capitolo sulla normativa e sicurezza.
+
+#horizontalrule
 
 = Specifica pedagogica
 <sec-specifica-pedagogica>
@@ -893,6 +988,27 @@ Regole: l'aiuto sale di un livello alla volta; lo studente può chiedere un live
 + Lo studente rivede la soluzione e giustifica la modifica nel messaggio di commit.
 + Il sistema riesegue i controlli sulla proprietà interessata, con criteri espliciti.
 + Se serve, il tutor passa al livello successivo; al livello L4 propone un esempio parziale e un nuovo esercizio autonomo.
++ Dopo una spiegazione L3 o un esempio L4, il tutor #strong[ri-verifica subito la stessa idea da un'altra angolazione] (caso nuovo o controesempio), senza considerare acquisito ciò che lo studente ha appena sentito spiegare.
+
+=== Micro-regole del dialogo maieutico
+<sec-micro-regole-dialogo>
+Alcune regole operative del dialogo sono recepite, in forma adattata, dalla pratica delle skill socratiche riusabili documentata nello stato dell'arte (#ref(<sec-jane-street-socratic-tutor>, supplement: [Sezione])); altre sono consapevolmente non recepite, perché incompatibili con un percorso curricolare per minorenni e con la configurazione non valutativa del sistema.
+
+Regole recepite:
+
+- #strong[Una sola domanda alla volta.] Il messaggio del tutor si chiude con la domanda e attende la risposta: niente suggerimenti, esempi di risposta o contenuto didattico aggiuntivo dopo la domanda, per non diluire il carico cognitivo né anticipare il ragionamento.
+- #strong[Tipologie di domanda.] Le domande fanno, a seconda del momento: prevedere un esito (per esempio il risultato di una query o l'effetto di una cardinalità), spiegare il perché di una scelta, trovare l'errore in un'affermazione plausibile ma falsa, applicare un principio a un caso nuovo, collegare due fasi (per esempio una cardinalità E/R e la nullabilità della chiave esterna corrispondente).
+- #strong[Risposte vaghe approfondite, non accreditate.] Una risposta vaga o parzialmente corretta non è trattata come corretta: il tutor approfondisce finché non è chiaro se lo studente ha capito, e non gli attribuisce intuizioni che non ha espresso. Simmetricamente, una scelta corretta può essere messa alla prova con un controesempio («regge anche se…?»), perché va saputa difendere, con tono di supporto e non di pressione.
+- #strong[Diagnosi leggera a inizio fase.] All'avvio di una consegna il tutor può porre due o tre domande esplorative sulla fase corrente per proporre un punto di partenza; non assegna livelli né punteggi, e docente e studente possono correggere la proposta. La diagnosi formale resta il pre-test del docente.
+- #strong[Ripasso intercalato.] Nelle fasi successive il tutor ri-propone senza preavviso, in forma breve, un punto delle fasi precedenti (per esempio una cardinalità durante la progettazione logica). Se il richiamo fallisce, lo stato in checklist torna «da rivedere» e il punto viene ripreso, senza penalità e senza abbassare alcun punteggio, che non esiste.
+- #strong[Verifica dell'output effettivo.] Dove è possibile eseguire (DDL, dati, query), si verifica ciò che lo studente ha effettivamente prodotto e ottenuto, non la sua descrizione di ciò che avrebbe dovuto accadere; la previsione dichiarata prima dell'esecuzione è confrontata con l'esito.
+- #strong[Comandi espliciti per lo studente.] «Mostra i progressi» restituisce la checklist descrittiva per fase; «più facile» / «più difficile» regola la difficoltà entro la fase corrente; «salva lo stato» produce un blocco di ripresa pseudonimizzato (fase e consegna correnti, stato della checklist, misconcezioni emerse, livello di aiuto massimo usato, prossimo passo), senza dati personali, da incollare in una nuova sessione per riprendere il percorso.
+
+Regole non recepite:
+
+- #strong[Nessuna deroga «dimmelo e basta».] Alla richiesta esplicita della soluzione il tutor non sospende il modo socratico: offre un principio teorico (L3) o un esempio isomorfo su altro dominio (L4). Una deroga su richiesta riaprirebbe esattamente la delega cognitiva che il protocollo vuole contrastare.
+- #strong[Nessuna mappa numerica delle competenze rivolta allo studente.] Livelli 0--5 e percentuali di padronanza sono sostituiti dalla checklist descrittiva (#ref(<sec-padronanza>, supplement: [Sezione])), coerente con il divieto di voti e punteggi.
+- #strong[Nessuna valutazione finale del tutor.] L'accertamento resta la prova di trasferimento su carta, valutata dal docente.
 
 == Padronanza per competenza
 <sec-padronanza>
@@ -902,7 +1018,7 @@ Per ogni competenza (O1--O7) il sistema mostra, non un punteggio, ma lo stato di
 - #strong[In sviluppo:] criteri oggettivi soddisfatti solo con aiuto di livello ≥ L3.
 - #strong[Acquisito sotto guida:] criteri soddisfatti con aiuto ≤ L2 e motivazioni presenti.
 
-Questi stati sono #emph[indicatori di processo per lo studente e per il docente], non voti. L'acquisizione effettiva è accertata solo dalla fase 9. L'avanzamento è libero: il tutor può consigliare di tornare su un punto aperto, ma l'unico blocco è tecnico (non si può scrivere il DDL senza uno schema relazionale analizzabile sul piano sintattico dal parser e verificabile sul piano semantico dal validatore).
+Uno stato si aggiorna solo su #strong[prestazioni dimostrate]: in particolare, «acquisito sotto guida» richiede almeno una verifica in cui lo studente applichi il criterio senza aiuto immediatamente precedente (richiamo non sollecitato, caso nuovo o ripasso intercalato riuscito), non la sola ripetizione corretta subito dopo una spiegazione L3 o un esempio L4. Questi stati sono #emph[indicatori di processo per lo studente e per il docente], non voti. L'acquisizione effettiva è accertata solo dalla fase 9. L'avanzamento è libero: il tutor può consigliare di tornare su un punto aperto, ma l'unico blocco è tecnico (non si può scrivere il DDL senza uno schema relazionale analizzabile sul piano sintattico dal parser e verificabile sul piano semantico dal validatore).
 
 == Precisazioni tecniche incorporate
 <sec-precisazioni-tecniche>
@@ -1233,11 +1349,12 @@ Esempi di item per pre/post-test e prova di trasferimento potranno essere costru
 <progressione-a-piloti>
 La sperimentazione procede per fasi successive. Il dettaglio di configurazione (Gem, Modelfile, stack) è nelle #strong[appendici tecniche]\; qui si riporta solo il senso organizzativo.
 
-+ #strong[Pilota 1 -- Avvio senza infrastruttura dedicata] (già in corso): uso di Gemini tramite Google Classroom, con istruzioni socratiche. Non richiede installazioni locali.
-+ #strong[Pilota 2 -- Esecuzione in laboratorio]: stesso ruolo del tutor, su workstation dell'Istituto (quando i criteri di passaggio del Pilota 1 sono soddisfatti).
-+ #strong[Pilota 3 e 4 -- Controlli automatici e stack più completo]: solo dopo il consolidamento dei piloti precedenti.
++ #strong[Pilota 1 -- Avvio senza infrastruttura dedicata] (già in corso): uso di Gemini tramite Google Classroom, con istruzioni socratiche. Non richiede installazioni locali. In questa fase il «sistema» è un #strong[protocollo didattico con LLM] (Gem + disciplina del docente), non ancora un #emph[Intelligent Tutoring System]: mancano controlli deterministici, orchestratore e log istituzionali automatici.
++ #strong[Pilota 2 -- Feasibility check del modello locale]: stesso ruolo maieutico del tutor, eseguito su workstation dell'Istituto (Ollama / modello quantizzato, obiettivo 6 GB VRAM), quando i criteri di passaggio del Pilota 1 sono soddisfatti. Il Pilota 2 #strong[non] è un tutor di produzione: serve a misurare contesto utile, latenza, qualità della risposta e tenuta maieutica sul hardware disponibile.
++ #strong[Pilota intermedio (eventuale, 2.5) -- Collaborazione di ricerca]: se disponibile il supporto di un gruppo universitario (es. uno o due ricercatori SSD ING-INF/05 o affini con competenza su basi di dati e didattica dell'informatica), si può introdurre un pilota dedicato a prototipi minimi di validazione (checklist, parser leggero, primi test di non-fuga) senza ancora lo stack completo. Tale fase non è obbligatoria e dipende da accordi esterni all'Istituto.
++ #strong[Piloti 3 e 4 -- Controlli automatici e stack più completo]: solo dopo il consolidamento dei piloti precedenti e, preferibilmente, con capacità di sviluppo software che il solo organico scolastico non garantisce in tempi brevi.
 
-#strong[Criteri di passaggio (go/no-go):] tenuta maieutica entro le soglie di fuga; feedback positivo; assenza di incidenti di privacy; carico docente entro le stime.
+#strong[Criteri di passaggio (go/no-go):] tenuta maieutica entro le soglie di fuga; feedback positivo; assenza di incidenti di privacy; carico docente entro le stime. Per il Pilota 2 si aggiungono: latenza accettabile in laboratorio e qualità del dialogo non inferiore, in media, a quella osservata con Gemini sul campione di trascrizioni.
 
 #strong[Composizione del contesto del tutor.] Nei Piloti 1 e 2 si mantiene una sola Gem istituzionale e, rispettivamente, una sola Skill e un solo Modelfile. Moltiplicare le configurazioni non riduce il contesto della singola interazione: aumenta invece il rischio di divergenza tra istruzioni, di selezione del tutor errato e di frammentazione del percorso dello studente.
 
@@ -1252,6 +1369,8 @@ Non si configurano Gem, Skill o Modelfile separati per ciascun livello L0--L4. I
 Gem e Modelfile sono configurazioni statiche: con una sola configurazione non selezionano autonomamente il modulo di consegna. Nei Piloti 1 e 2 il passaggio di fase e l'istruzione mirata restano quindi espliciti e guidati dal docente o dallo studente. Un orchestratore leggero potrà in seguito selezionare il modulo pertinente e limitare il contesto trasmesso. Il dettaglio operativo è in Appendice C.
 
 La fattibilità operativa della scelta è un'ipotesi da verificare, non una proprietà già dimostrata. Il Pilota 1 confronterà, quando sostenibile, il nucleo comune da solo, il nucleo con istruzione manuale di fase e l'eventuale configurazione distinta per fase; per ciascun caso rileverà fuga della soluzione, rispetto del livello L0--L4, pertinenza del feedback e carico per docente e studenti. Il Pilota 2 aggiungerà la verifica di contesto, latenza e qualità del modello locale sull'hardware disponibile.
+
+I modelli generativi, per addestramento e ottimizzazione alla utilità percepita dall'utente, tendono alla #emph[sycophancy] (compiacere la richiesta). Su dialoghi multi-turno lunghi il rispetto dei livelli L0--L4 e del divieto di soluzione completa non è garantito una volta per tutte: richiede prompt engineering iterativo, monitoraggio e guardrail robusti (filtro di non-fuga, golden set, eventuale ricomposizione del contesto a cambio di fase). La mitigazione prevista (filtro, golden set, livelli espliciti) è corretta, ma in produzione non è «set and forget»: va considerata un processo di affinamento continuo.
 
 Per l'implementazione tecnica: Appendice C (Gem, Skill, Modelfile), Appendice A (architettura e hardware), Appendice B (formati strutturati, non obbligatori nel Pilota 1).
 
@@ -1332,12 +1451,22 @@ Tracce da catalogo Seconda Prova (Esame di Stato), prove d'Istituto, tracce gene
 
 - Questionario Likert e domande aperte (usabilità, autonomia, utilità, carico)
 
+#strong[Fedeltà del dialogo maieutico] (su campione di trascrizioni, con griglia di codifica condivisa)
+
+- Quota di turni del tutor con una sola domanda e senza contenuto aggiuntivo dopo la domanda
+- Presenza di ri-verifica da altra angolazione dopo interventi L3--L4
+- Occorrenze di ripasso intercalato di fasi precedenti e loro esito
+- Approfondimento delle risposte vaghe o parziali (anziché accreditarle come corrette)
+- Tenuta del rifiuto alla richiesta esplicita della soluzione, con offerta di L3/L4 in alternativa
+
 #strong[Fattibilità tecnica]
 
 - Rispetto osservato dei livelli L0--L4 e del divieto di soluzione completa
 - Pertinenza del feedback rispetto alla consegna e all'elaborato
 - Gestibilità del passaggio manuale di fase nei Piloti 1--2
 - Limiti di contesto, latenza e qualità del modello locale nel Pilota 2
+- Tenuta del comportamento maieutico su dialoghi multi-turno (sycophancy, deriva)
+- Affidabilità e costo di manutenzione di filtro di non-fuga e golden set
 
 #horizontalrule
 
@@ -1400,7 +1529,9 @@ Tracce da catalogo Seconda Prova (Esame di Stato), prove d'Istituto, tracce gene
   [Delega cognitiva], [Livelli L0--L4 + prova di trasferimento su carta],
   [Fuga della soluzione], [Istruzioni rigorose + autodichiarazione + campione],
   [Contesto LLM troppo ampio / diluizione del prompt], [Nucleo maieutico stabile + modulo della consegna corrente; selezione dei soli esempi pertinenti; passaggio esplicito e manuale nei Piloti 1--2; futura orchestrazione leggera del contesto, senza moltiplicare configurazioni per livello L0--L4],
-  [Carico docente], [Avvio con 5 studenti; stime orarie esplicite],
+  [Sycophancy / deriva del comportamento maieutico su dialoghi lunghi], [Nucleo di policy invariabile; moduli di fase; filtro di non-fuga; golden set; eventuale reset o ricomposizione del contesto a cambio di fase; monitoraggio campionario delle trascrizioni; affinamento continuo del prompt],
+  [Prompt leakage / «sgancio» della soluzione], [Filtro di sicurezza + golden set + soglie di fuga già definite; verifica a campione],
+  [Carico docente e resistenza al cambiamento], [Avvio con 5 studenti; report compatti e pre-screening; stime orarie esplicite; formazione dei sperimentatori; misurazione del carico reale nel pilota],
   [6 GB VRAM], [Modelli quantizzati; priorità al Pilota 1],
   [Privacy], [DPO; consenso; opzione maggiorenni],
   [Lavoro domestico non controllabile], [Accettato come limite in fase 1; solo incoraggiamento; prova di trasferimento come ancoraggio],
@@ -1417,8 +1548,17 @@ Tracce da catalogo Seconda Prova (Esame di Stato), prove d'Istituto, tracce gene
 + Possibile estensione metodologica a tutor socratici in altri ambiti disciplinari. \
 + Relazioni intermedie e finali per la governance dell'Istituto e per la condivisione in reti di scuole / progetti (incluso Health School).
 
-#horizontalrule
+#strong[Impatto atteso (da verificare empiricamente).]
 
+La letteratura sui tutor step-based stima effetti medi rilevanti ma non miracolosi (VanLehn: circa #emph[d] ≈ 0,76 rispetto all'istruzione senza tutor; il tutoraggio umano individuale resta più alto, intorno a #emph[d] ≈ 0,79). Non si assume che un tutor LLM socratico, in un pilota scolastico con N piccolo e senza gruppo di controllo, raggiunga automaticamente tali valori: servono misure locali.
+
+Ipotesi di impatto, da trattare come tali:
+
+- #strong[Didattico:] riduzione della frustrazione sul salto testo → ER → relazionale; migliore ritenzione sulla prova di trasferimento senza dispositivi; possibile riduzione del ricorso a L3--L4 nel tempo. Parte del guadagno può derivare dalla #emph[struttura del percorso] (consegne, rubrica, trasferimento), non solo dal LLM.
+- #strong[Istituzionale:] materiale riusabile (prompt, livelli L0--L4, protocollo, rubriche) a costo di adozione contenuto per altre classi SIA dello stesso Istituto; replicabilità in altre scuole solo dopo documentazione e almeno una seconda sperimentazione indipendente.
+
+== Un miglioramento osservato in un singolo pilota non dimostra un nesso causale con il tutor.
+<un-miglioramento-osservato-in-un-singolo-pilota-non-dimostra-un-nesso-causale-con-il-tutor.>
 == Governance
 <governance>
 - Informativa e consensi \
@@ -1932,11 +2072,15 @@ Nella fase iniziale non è richiesta alcuna installazione locale. Si utilizza un
 )
 L'uso di Gemini è subordinato a conferma del DPO rispetto alle policy dell'Istituto. Non si inseriscono dati personali reali nelle tracce.
 
+Il formato #NormalTok("SKILL.md"); è lo stesso adottato da skill socratiche riusabili pubblicate in ambito industriale, in particolare #NormalTok("socratic-tutor"); di Jane Street (licenza MIT), discussa e confrontata criticamente nello stato dell'arte (#ref(<sec-jane-street-socratic-tutor>, supplement: [Sezione])). Da quel confronto il nucleo comune recepisce alcune micro-regole di dialogo (una domanda alla volta, ri-verifica dopo L3/L4, ripasso intercalato, comandi di progresso e di salvataggio pseudonimizzato dello stato) e ne rifiuta altre (deroga «dimmelo e basta», mappa numerica delle competenze, valutazione finale del tutor), perché incompatibili con il contesto scolastico e con la configurazione non valutativa. Le istruzioni Gem, Skill e Modelfile sono allineate su questo nucleo; nessuna parte del testo di Jane Street è copiata.
+
 #horizontalrule
 
-== Pilota 2 --- On-premise leggero (Ollama)
-<pilota-2-on-premise-leggero-ollama>
+== Pilota 2 --- Feasibility check on-premise (Ollama)
+<pilota-2-feasibility-check-on-premise-ollama>
 Quando i criteri di go del Pilota 1 sono soddisfatti, le stesse istruzioni socratiche possono essere caricate in un #strong[Modelfile] per Ollama, eseguito sulla workstation di laboratorio (obiettivo: 6 GB di VRAM, modelli quantizzati di dimensioni contenute).
+
+#strong[Natura del pilota.] Il Pilota 2 è un #emph[feasibility check] del modello locale, non un tutor di produzione. Serve a misurare, sullo hardware reale dell'Istituto: contesto utile, latenza per turno, qualità e stabilità del dialogo maieutico, rispetto di L0--L4 e assenza di fuga della soluzione su un campione di sessioni. Un esito negativo o parziale (qualità insufficiente, latenza inaccettabile) non invalida il Pilota 1: consente di restare su Gemini o di rivedere modello/quantizzazione.
 
 #table(
   columns: (25%, 75%),
@@ -1962,11 +2106,15 @@ Una Gem e un Modelfile non selezionano dinamicamente il modulo di consegna: nei 
 
 La configurazione va considerata tecnicamente fattibile ma da validare sul campo. Per Gemini occorre verificare il rispetto effettivo delle istruzioni e la sostenibilità del passaggio manuale; per Ollama vanno misurati contesto utile, latenza e qualità della risposta sul modello e sull'hardware selezionati. In entrambi i casi la verifica include aderenza a L0--L4, pertinenza del feedback e assenza di fuga della soluzione.
 
+Su dialoghi multi-turno i modelli tendono alla #emph[sycophancy]. Mantenere il comportamento maieutico richiede quindi non solo un buon system prompt iniziale, ma un processo di affinamento continuo: aggiornamento del nucleo e dei moduli di fase, golden set di regressione, filtro di non-fuga e revisione campionaria delle trascrizioni. Filtro e golden set non sono «set and forget».
+
 #horizontalrule
 
-== Piloti 3 e 4 --- Stack parziale e completo
-<piloti-3-e-4-stack-parziale-e-completo>
-I controlli deterministici, la sandbox SQLite e l'architettura neuro-simbolica piena sono descritti in #strong[Appendice A]. I formati di consegna strutturati (YAML e affini), utili quando i controlli automatici sono attivi, sono in #strong[Appendice B]. Nella fase iniziale della sperimentazione (Pilota 1) tali formati #strong[non] sono obbligatori per gli studenti.
+== Pilota intermedio (eventuale) e Piloti 3--4
+<pilota-intermedio-eventuale-e-piloti-34>
+#strong[Pilota intermedio (2.5), se c'è capacità di ricerca.] L'organico scolastico da solo difficilmente realizza in tempi brevi validatori, filtro di non-fuga automatico e golden set. Un accordo con un gruppo universitario (tipicamente uno o due ricercatori con SSD affini a basi di dati / sistemi, es. ING-INF/05) può rendere realistico un pilota dedicato a prototipi minimi: checklist eseguibile, parser leggero, primi test automatici di non-fuga, senza ancora orchestratore e sandbox completi. Non è una fase obbligatoria del protocollo scolastico.
+
+#strong[Piloti 3 e 4 --- Stack parziale e completo.] I controlli deterministici, la sandbox SQLite e l'architettura ibrida completa sono descritti in #strong[Appendice A]. I formati di consegna strutturati (YAML e affini), utili quando i controlli automatici sono attivi, sono in #strong[Appendice B]. Nella fase iniziale della sperimentazione (Pilota 1) tali formati #strong[non] sono obbligatori per gli studenti. Fino a quando non esiste software funzionante, non si presenta lo stack come operativo.
 
 #horizontalrule
 

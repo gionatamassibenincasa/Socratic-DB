@@ -204,6 +204,14 @@ Tracce da catalogo Seconda Prova (Esame di Stato), prove d’Istituto, tracce ge
 
 - Questionario Likert e domande aperte (usabilità, autonomia, utilità, carico)
 
+**Fedeltà del dialogo maieutico** (su campione di trascrizioni, con griglia di codifica condivisa)
+
+- Quota di turni del tutor con una sola domanda e senza contenuto aggiuntivo dopo la domanda
+- Presenza di ri-verifica da altra angolazione dopo interventi L3–L4
+- Occorrenze di ripasso intercalato di fasi precedenti e loro esito
+- Approfondimento delle risposte vaghe o parziali (anziché accreditarle come corrette)
+- Tenuta del rifiuto alla richiesta esplicita della soluzione, con offerta di L3/L4 in alternativa
+
 **Fattibilità tecnica**
 
 - Rispetto osservato dei livelli L0–L4 e del divieto di soluzione completa

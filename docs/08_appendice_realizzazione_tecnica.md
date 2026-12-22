@@ -17,6 +17,8 @@ Nella fase iniziale non è richiesta alcuna installazione locale. Si utilizza un
 
 L’uso di Gemini è subordinato a conferma del DPO rispetto alle policy dell’Istituto. Non si inseriscono dati personali reali nelle tracce.
 
+Il formato `SKILL.md` è lo stesso adottato da skill socratiche riusabili pubblicate in ambito industriale, in particolare `socratic-tutor` di Jane Street (licenza MIT), discussa e confrontata criticamente nello stato dell'arte (@sec-jane-street-socratic-tutor). Da quel confronto il nucleo comune recepisce alcune micro-regole di dialogo (una domanda alla volta, ri-verifica dopo L3/L4, ripasso intercalato, comandi di progresso e di salvataggio pseudonimizzato dello stato) e ne rifiuta altre (deroga «dimmelo e basta», mappa numerica delle competenze, valutazione finale del tutor), perché incompatibili con il contesto scolastico e con la configurazione non valutativa. Le istruzioni Gem, Skill e Modelfile sono allineate su questo nucleo; nessuna parte del testo di Jane Street è copiata.
+
 ---
 
 ## Pilota 2 — Feasibility check on-premise (Ollama)
