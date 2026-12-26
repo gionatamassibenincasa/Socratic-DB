@@ -4,6 +4,8 @@
 
 ## Principi architetturali {#sec-principi-architetturali}
 
+> **Nota di stato.** Questa appendice descrive l'architettura di riferimento — una specifica, non un sistema già realizzato. Esistono oggi la Gem di Gemini (Pilota 1), il Modelfile Ollama (Pilota 2) e la Skill agentica; orchestratore, validatori, esecutore SQLite e pipeline di consegna qui descritti sono previsti nei Piloti 3 e 4 e non sono componenti in esercizio. Ogni affermazione va letta con questa distinzione, come prescritto in `.github/copilot-instructions.md`.
+
 - **Ambito**: questa appendice descrive i piloti successivi al primo. Il Pilota 1 usa Gemini in Google Workspace for Education e consegne in testo/Markdown, senza controlli deterministici: le proprietà «on-premise, senza servizi esterni» e «formato YAML unico» valgono dal Pilota 2 in poi, non per l'avvio.
 - **Open source e on-premise** (piloti successivi): la catena di elaborazione risiede sull'hardware dell'Istituto, per sovranità dei dati e conformità GDPR.
 - **Responsabilità singola**: le decisioni di correttezza sintattica e formale sono deterministiche; l'LLM si occupa solo della mediazione maieutica.

@@ -42,7 +42,9 @@ I **dettagli di infrastruttura e implementazione** (architettura, formati di inv
 
 ## Struttura del documento
 
-**Corpo principale** (ordine di lettura consigliato, non numerico: letteratura e normativa precedono pedagogia, protocollo e sperimentazione)
+**Corpo principale**
+
+La numerazione dei file è tematica, non di lettura. L'ordine di lettura è 01, 06, 02, 03, 07 (letteratura e normativa precedono pedagogia, protocollo e sperimentazione), come dichiarato in `docs/_quarto.yml` e seguito dal PDF e dall'HTML; le appendici tecniche sono i file 04, 05 e 08, rinominati A, B e C.
 
 - [Recensione della letteratura](01_stato_dell_arte.md)
 - [Normativa rilevante per la sperimentazione](06_normativa_e_sicurezza.md)

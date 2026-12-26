@@ -12,9 +12,9 @@ book:
   chapters:
     - index.md
     - 01_stato_dell_arte.md
+    - 06_normativa_e_sicurezza.md
     - 02_quadro_pedagogico.md
     - 03_protocollo_didattico.md
-    - 06_normativa_e_sicurezza.md
     - 07_sperimentazione.md
   appendices:
     - 04_architettura_sistema.md
